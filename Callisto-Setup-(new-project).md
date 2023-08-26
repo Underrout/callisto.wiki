@@ -1,6 +1,4 @@
-# Callisto Setup (new project)
-
-## Alternatives to Manual Setup
+# Alternatives to Manual Setup
 
 Setting up Callisto can be a fairly complex process. It is often far more convenient to use a baserom that comes with Callisto integrated already.
 These baseroms make setup far easier and allow you to jump right into designing within minutes.
@@ -12,13 +10,13 @@ Even if you end up using a baserom, you may still find it useful to refer to thi
 
 Otherwise, if you're a brave soul, please continue below.
 
-## Getting Callisto
+# Getting Callisto
 
 The latest version of Callisto can be [downloaded here](https://github.com/Underrout/callisto/releases/latest).
 
 Just click on `callisto-vX.X.X.zip` in the "Assets" list and your browser should download the ZIP archive.
 
-### Contents of the ZIP Archive
+## Contents of the ZIP Archive
 
 The archive should contain the following folders:
 
@@ -38,7 +36,7 @@ and the following files:
 - LICENSE
 ```
 
-## Setting up Callisto
+# Setting up Callisto
 
 To start, create a new folder for your hack to go in, I will call mine `my_hack` for simplicity.
 
@@ -185,9 +183,9 @@ If you want, you can take a peek at the ROM by pressing `e` in Callisto's main m
 
 Now that we've come this far, it is time to talk about configuration.
 
-## Basic Callisto Configuring
+# Basic Callisto Configuring
 
-### `build_order.toml`
+## `build_order.toml`
 
 Let's  take a look at `my_hack/tools/callisto/build_order.toml`. This file specifies in which order all our resources are inserted into our ROM during the build process.
 
@@ -228,7 +226,7 @@ build_order = [
 As you can see, a lot of lines are commented out, so by default we get a build order that is suitable for vanilla hacks. Whenever we add a tool, for example PIXI, or a resource to our hack, we will need to add it to the build order to tell Callisto to actually apply that tool/insert that resource. 
 
 
-### `project.toml`
+## `project.toml`
 
 Let's take a quick look at the `my_hack/tools/callisto/project.toml` file. 
 
@@ -240,7 +238,7 @@ Note that it is easier to use forward slashes (`/`) with the [TOML format](https
 
 `output_rom` specifies the path where the ROM Callisto builds will be output. You can change this to `build/my_cool_hack.smc` or anything else you prefer if you want your ROM name and location to be different! The same goes for `bps_package`, which specifies where the BPS package of your ROM will be output when you use the `Package (P)` function in Callisto's main menu.
 
-### `resources.toml`
+## `resources.toml`
 
 The `my_hack/tools/callisto/resources.toml` file contains the paths to various resources used by your hack. Most should be pretty self-explanatory.
 
@@ -253,13 +251,13 @@ Note that the `graphics` and `ex_graphics` settings allow you to do something pr
 
 If you're just making a vanilla hack, this should already be enough information and you can probably move on to [Using Callisto](Using-Callisto) if you want to! Otherwise, feel free to continue below.
 
-## Adding Tools
+# Adding Tools
 
 So far, we have only used Callisto with two other tools, FLIPS and Lunar Magic. But Callisto is also compatible with all standard tools (PIXI, GPS, UberASMTool, AddMusicK) as well as *any* other tools that conform to some simple requirements (see [Tools In-Depth](Tools-In-Dept) for details).
 
 In the interest of simplicity, I will only show you how to add PIXI, GPS, UberASMTool and AddMusicK to your project here and leave out any low-level details. 
 
-### A Note on Asar
+## A Note on Asar
 
 As noted earlier, tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses [a customized version of asar 1.81](https://github.com/Underrout/asar/tree/v1.81-callisto) which you can [download here](https://github.com/Underrout/asar/releases/tag/c-v1.81).
 
@@ -279,11 +277,11 @@ Here is a brief list of which tools use which version of asar for your convenien
 
 You may notice that for AddMusicK and UberASMTool only version 1.0.9 and version 2.0 are listed respectively. This is because Callisto is *not* compatible with versions of those tools lower than the ones listed. At time of writing, neither of the tools have been standardized with these version numbers yet, but appear to work fine in testing, so use them at your own risk.
 
-### A Note on Folder Paths
+## A Note on Folder Paths
 
 It should be noted that all the setup instructions below assume that you are also using the same folder structure and folder names as I am. Changing the folder names would entail making small edits in `tools.toml`, which you can otherwise avoid. I would recommend simply sticking with these folder names and this folder structure until you are more comfortable with Callisto and have perhaps read [Tools In-Dept](Tools-In-Depth).
 
-### Adding PIXI
+## Adding PIXI
 
 To add PIXI to my project, I will first download it. Personally, I will go with PIXI v1.40, but any other version should also be fine.
 
@@ -327,7 +325,7 @@ Finally, I will open `my_hack/tools/callisto/build_order.toml` and uncomment the
 
 Now, if we use `Rebuild (R)` in Callisto's menu, PIXI will be inserted, just like we wanted!
 
-### Adding GPS
+## Adding GPS
 
 To add GPS, I will download GPS V1.4.4 from SMWCentral and move the contents of the ZIP archive into a new `my_hack/tools/gps` folder, like this:
 
@@ -349,7 +347,7 @@ Again, I will need to replace the `asar.dll` that comes with GPS with the one th
 
 Now, I will simply uncomment the line that says `# GPS` in `my_hack/tools/callisto/build_order.toml` and Callisto will insert GPS during the build process, just like we wanted!
 
-### Adding UberASMTool
+## Adding UberASMTool
 
 To add UberASMTool, we will actually have to ensure we're using UberASMTool 2.0 (newer versions may also work, older versions will **definitely** not, though they may look like they do at first glance). For the time being, you can use [the version in my fork](https://github.com/Underrout/UberASMTool/releases/latest) which is just a compiled version of [Fernap's fork](https://github.com/Fernap/UberASMTool) of the [main UberASMTool repository](https://github.com/VitorVilela7/UberASMTool) (confusing, I know). If the latter two repositories end up containing a newer release that is also labeled 2.0 or higher, using that version instead of the one in my fork is probably also fine.
 
@@ -382,7 +380,7 @@ from the `my_hack/tools/uberasm_tool/list.txt` file, just for cleanliness.
 
 Finally, I will uncomment the `# UberASM` line in `my_hack/tools/callisto/build_order.toml`. Callisto will now apply UberASMTool during the build process!
 
-### Adding AddMusicK
+## Adding AddMusicK
 
 As stated earlier, to add AddMusicK, we should ideally use the 1.0.9 version, which is (at time of writing) in the process of being moderated on SMWCentral. I will download the AddMusicK 1.0.9 ZIP archive from SMWCentral and place its contents into a new `my_hack/tools/addmusick` folder:
 
@@ -404,7 +402,7 @@ AddMusicK has historically used an EXE version of asar, but appears to now also 
 
 Finally, just uncomment `# AddMusicK` in `my_hack/tools/callisto/build_order.toml` and Callisto will insert AddMusicK for you during the build process!
 
-### Setting up Tools: Finishing up
+## Setting up Tools: Finishing up
 
 That's pretty much it for setting up the standardized tools! If you want to (and/or need to), you can read more about how this all works and how the `tools.toml` file plays into this in the [Tools In-Depth](Tools-In-Depth) section, but this should generally not be necessary and is also much more complex, so I would recommend only reading it once you're comfortable.
 
@@ -412,7 +410,7 @@ Adding blocks, sprites, etc. to the tool's insertion lists works exactly the sam
 
 Next, we will cover how to insert patches.
 
-## Adding Patches
+# Adding Patches
 
 Adding patches is very simple, since Callisto comes with asar integration and can patch anything needed itself!
 
