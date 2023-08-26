@@ -53,8 +53,8 @@ Now, I will actually put Callisto into my `callisto` folder.
 
 To do so:
 
-1. I copy the `callisto.exe`, `eloper.exe` and `asar.dll` files from the root of the ZIP archive to your `callisto` folder
-2. I copy all files from the `config/project` folder from the ZIP file to your `callisto` folder too
+1. I copy the `callisto.exe`, `eloper.exe` and `asar.dll` files from the root of the ZIP archive to my `callisto` folder
+2. I copy all files from the `config/project` folder from the ZIP file to my `callisto` folder too
 
 My hack folder's structure now looks like this:
 
