@@ -185,6 +185,47 @@ Now that we've come this far, it is time to talk about configuration.
 
 ## Basic Callisto Configuring
 
+### `build_order.toml`
+
+Let's  take a look at `my_hack/tools/callisto/build_order.toml`. This file specifies in which order all our resources are inserted into our ROM during the build process.
+
+```toml
+[orders]
+build_order = [
+    "InitialPatch",             # Apply initial patch
+
+    # "Modules",                  # Insert modules
+
+    "Graphics",                 # Insert GFX
+    "ExGraphics",               # Insert ExGFX
+    "Map16",                    # Insert Map16
+
+    # "TitleScreenMovement",      # Uncomment this if you're inserting title moves
+
+    "SharedPalettes",           # Insert Shared Palettes 
+    "Overworld",                # Insert Overworld
+    "TitleScreen",              # Insert Titlescren
+    "Credits",                  # Insert Credits
+    "GlobalExAnimation",        # Insert Global ExAnimation
+
+    # "Patches",                  # Insert all remaining patches from the patches list that 
+                                # are not explicitly mentioned in this build order
+
+
+    # "PIXI",                     # Insert custom sprites
+    "Levels",                   # Insert all levels
+
+    # "GPS",                      # Insert custom blocks
+    # "AddMusicK",                # Insert custom music
+    # "UberASM",                  # Insert UberASM code
+
+    # "patches/some_patch.asm",   # Example of inserting a specific patch at a specific point
+]
+```
+
+As you can see, a lot of lines are commented out, so by default we get a build order that is suitable for vanilla hacks. Whenever we add a tool, for example PIXI, or a resource to our hack, we will need to add it to the build order to tell Callisto to actually apply that tool/insert that resource. 
+
+
 ### `project.toml`
 
 Let's take a quick look at the `my_hack/tools/callisto/project.toml` file. 
@@ -235,46 +276,6 @@ Here is a brief list of which tools use which version of asar for your convenien
 | UberASMTool 2.0 | 32-Bit            |
 
 You may notice that for AddMusicK and UberASMTool only version 1.0.9 and version 2.0 are listed respectively. This is because Callisto is *not* compatible with versions of those tools lower than the ones listed. At time of writing, neither of the tools have been standardized with these version numbers yet, but appear to work fine in testing, so use them at your own risk.
-
-### The Build Order
-
-Before we concern ourselves with tools, it will be useful to take a look at `my_hack/tools/callisto/build_order.toml`. This file specifies in which order all our resources are inserted into our ROM during the build process. 
-
-```toml
-[orders]
-build_order = [
-    "InitialPatch",             # Apply initial patch
-
-    # "Modules",                  # Insert modules
-
-    "Graphics",                 # Insert GFX
-    "ExGraphics",               # Insert ExGFX
-    "Map16",                    # Insert Map16
-
-    # "TitleScreenMovement",      # Uncomment this if you're inserting title moves
-
-    "SharedPalettes",           # Insert Shared Palettes 
-    "Overworld",                # Insert Overworld
-    "TitleScreen",              # Insert Titlescren
-    "Credits",                  # Insert Credits
-    "GlobalExAnimation",        # Insert Global ExAnimation
-
-    # "Patches",                  # Insert all remaining patches from the patches list that 
-                                # are not explicitly mentioned in this build order
-
-
-    # "PIXI",                     # Insert custom sprites
-    "Levels",                   # Insert all levels
-
-    # "GPS",                      # Insert custom blocks
-    # "AddMusicK",                # Insert custom music
-    # "UberASM",                  # Insert UberASM code
-
-    # "patches/some_patch.asm",   # Example of inserting a specific patch at a specific point
-]
-```
-
-As you can see, a lot of lines are commented out, so by default we get a build order that is suitable for vanilla hacks. Whenever we add a tool, for example PIXI, to our hack, we will need to add it to the build order to tell Callisto to actually apply that tool. You can comment out or uncomment parts of the build order and move them around as you please, which can be useful if your project requires things to be done in a certain order for them to function correctly, which unfortunately can occasionally be necessary.
 
 ### A Note on Folder Paths
 
