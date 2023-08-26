@@ -197,7 +197,7 @@ Note that it is easier to use forward slashes (`/`) with the [TOML format](https
 
 `output_rom` specifies the path where the ROM Callisto builds will be output. You can change this to `build/my_cool_hack.smc` or anything else you prefer if you want your ROM name and location to be different! The same goes for `bps_package`, which specifies where the BPS package of your ROM will be output when you use the `Package (P)` function in Callisto's main menu.
 
-## Configuring Resource Paths
+### `resources.toml`
 
 The `my_hack/tools/callisto/resources.toml` file contains the paths to various resources used by your hack. Most should be pretty self-explanatory.
 
