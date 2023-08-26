@@ -1,4 +1,6 @@
-# Alternatives to Manual Setup
+# Callisto Setup (new project)
+
+## Alternatives to Manual Setup
 
 Setting up Callisto can be a fairly complex process. It is often far more convenient to use a baserom that comes with Callisto integrated already.
 These baseroms make setup far easier and allow you to jump right into designing within minutes.
@@ -10,13 +12,13 @@ Even if you end up using a baserom, you may still find it useful to refer to thi
 
 Otherwise, if you're a brave soul, please continue below.
 
-# Getting Callisto
+## Getting Callisto
 
 The latest version of Callisto can be [downloaded here](https://github.com/Underrout/callisto/releases/latest).
 
 Just click on `callisto-vX.X.X.zip` in the "Assets" list and your browser should download the ZIP archive.
 
-# Contents of the ZIP Archive
+### Contents of the ZIP Archive
 
 The archive should contain the following folders:
 
@@ -36,7 +38,7 @@ and the following files:
 - LICENSE
 ```
 
-# Setting up Callisto
+## Setting up Callisto
 
 To start, create a new folder for your hack to go in, I will call mine `my_hack` for simplicity.
 
@@ -259,7 +261,7 @@ In the interest of simplicity, I will only show you how to add PIXI, GPS, UberAS
 
 ### A Note on Asar
 
-As noted earlier, tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses [a customized version of Asar 1.81](https://github.com/Underrout/asar/tree/v1.81-callisto) which you can [download here](https://github.com/Underrout/asar/releases/tag/c-v1.81).
+As noted earlier, tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses [a customized version of asar 1.81](https://github.com/Underrout/asar/tree/v1.81-callisto) which you can [download here](https://github.com/Underrout/asar/releases/tag/c-v1.81).
 
 For *any* tool which uses asar, you will need to replace the `asar.dll` or `asar.exe` that comes with that tool with a customized version.
 
@@ -301,7 +303,7 @@ my_hack/
 └── resources/
 ```
 
-As mentioned earlier, we will have to replace the `asar.dll` that comes with PIXI with the customized version. For PIXI 1.40, which I'm using, I will need the 64-Bit version of Asar. I'll grab the `asar/64-Bit/asar.dll` file from Callisto's ZIP archive and copy it into my `my_hack/tools/pixi` folder, overwriting the `asar.dll` that came with PIXI.
+As mentioned earlier, we will have to replace the `asar.dll` that comes with PIXI with the customized version. For PIXI 1.40, which I'm using, I will need the 64-Bit version of asar. I'll grab the `asar/64-Bit/asar.dll` file from Callisto's ZIP archive and copy it into my `my_hack/tools/pixi` folder, overwriting the `asar.dll` that came with PIXI.
 
 Since PIXI doesn't come with a list file by default, I will add an empty one in the `my_hack/tools/pixi` folder and call it `list.txt`:
 
@@ -398,7 +400,7 @@ my_hack/
 └── resources/
 ```
 
-AddMusicK has historically used an EXE version of Asar, but appears to now also support a DLL, so you can grab either the `asar.dll` or `asar.exe` file from the Callisto ZIP archive's `asar/32-Bit` folder and copy it to the `my_hack/tools/addmusick` folder.
+AddMusicK has historically used an EXE version of asar, but appears to now also support a DLL, so you can grab either the `asar.dll` or `asar.exe` file from the Callisto ZIP archive's `asar/32-Bit` folder and copy it to the `my_hack/tools/addmusick` folder.
 
 Finally, just uncomment `# AddMusicK` in `my_hack/tools/callisto/build_order.toml` and Callisto will insert AddMusicK for you during the build process!
 
@@ -412,7 +414,7 @@ Next, we will cover how to insert patches.
 
 ## Adding Patches
 
-Adding patches is very simple, since Callisto comes with Asar integration and can patch anything needed itself!
+Adding patches is very simple, since Callisto comes with asar integration and can patch anything needed itself!
 
 To keep all my patches in one place, I will add a new `patches` folder to my `resources` folder like this:
 
