@@ -70,7 +70,7 @@ my_hack/
 
 Great! Now, Callisto *does* require some additional tools in order to run. We at least need:
 
-- Lunar Magic 3.32 (or newer)
+- Lunar Magic 3.33 (or newer)
 - Floating IPS (FLIPS)
 
 I will just grab Lunar Magic 3.33 and FLIPS from SMWCentral and place them in my project folder like this:
