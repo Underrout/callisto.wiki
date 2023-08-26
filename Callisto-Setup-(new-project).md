@@ -6,6 +6,10 @@ These baseroms make setup far easier and allow you to jump right into designing 
 Some baseroms that come with Callisto:
 - [my own project template](TODO)
 
+Even if you end up using a baserom, you may still find it useful to refer to this wiki for non-setup-related information about Callisto, such as [Using Callisto](Using-Callisto) or the section of this setup page about [adding patches](Callisto-Setup-(new-project)#adding-patches), but you can safely skip most of this setup page!
+
+Otherwise, if you're a brave soul, please continue below.
+
 # Getting Callisto
 
 The latest version of Callisto can be [downloaded here](https://github.com/Underrout/callisto/releases/latest).
