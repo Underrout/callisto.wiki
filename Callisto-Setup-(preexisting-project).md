@@ -206,6 +206,24 @@ This file (`my_hack/callisto/tools.toml`) contains the configuration for all sta
 
 In the interest of simplicity, we will only fix up small parts of this file to make it work with your preexisting project's structure, but you can see [Tools In-Depth](Tools-In-Dept) for more details, if you want to, though it shouldn't generally be necessary unless you want to integrate a non-standard tool or use very new versions of tools that Callisto does not yet have updated configuration files for.
 
+### Lunar Magic and FLIPS in `tools.toml`
+
+First, look for `[tools.FLIPS]` and `[tools.LunarMagic]`. 
+
+For each of them, change the corresponding `executable` setting so they point to the correct executable file.
+
+In my case, I would end up with:
+
+```toml
+[tools.FLIPS]
+executable = "tools/flips/flips.exe"
+
+[tools.LunarMagic]
+executable = "tools/lunar_magic/Lunar Magic.exe"
+```
+
+which already matches what's there, but if you placed the programs at other locations, you might need to change the paths!
+
 ### PIXI in `tools.toml`
 
 If you're using PIXI, find the line that says `[tools.generic.PIXI]` in `tools.toml`, slightly below that, you will find:
