@@ -166,7 +166,9 @@ Now, let's create an empty file for our actual globule at `resources/modules/dea
 module_header = "resources/shared_code/sa1def.asm"
 
 modules = [
-    # Insert `my_hack/resources/modules/death_on_coins.asm` and output the result at `my_hack/.callisto/modules/my_code/death.asm`
+    # Insert `my_hack/resources/modules/death_on_coins.asm` and 
+    # output the result at `my_hack/.callisto/modules/my_code/death.asm`
+
     { input_path = "resources/modules/death_on_coins.asm", output_paths = [ "my_code/death.asm" ] }
 ]
 ```
