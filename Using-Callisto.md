@@ -101,3 +101,4 @@ Good spots to continue (if you want to):
 - [Tools In-Depth](Tools-In-Depth)
 - [Callisto CLI](Callisto-CLI)
 - [Customizing the Color Scheme](Customizing-the-Color-Scheme)
+- [Full Configuration Specification](Full-Configuration-Specification) (Coming "soon"?)
