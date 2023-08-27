@@ -125,8 +125,6 @@ my_hack/
 └── (various other preexisting folders and files)
 ```
 
-# Setting up Other Tools
-
 ## Migrating to UberASMTool 2.0
 
 (You can skip this part if you're not using UberASMTool.)
@@ -141,7 +139,7 @@ Any recommendations given elsewhere for how to migrate to 2.0 also apply to this
 
 AddMusicK 1.0.9 is (at time of writing) in the process of being moderated on SMWCentral. Migrating to it should be straightforward (presumably) and I will leave that task in your capable hands and assume you have succeeded from now on without further reference.
 
-## Switching out Tool's Asar File
+## Switching out Tool's Asar Files
 
 Tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses a customized version of asar 1.81 which comes included in the `asar` folder of Callisto's ZIP archive. (It is also separately available [here](https://github.com/Underrout/asar/releases/tag/c-v1.81))
 
