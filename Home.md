@@ -45,5 +45,5 @@ Out of all of these, you only really **have** to be familiar with Lunar Magic an
 
 Depending on whether you're setting up an entirely new project or a preexisting project, you should go to:
 
-- [Callisto Setup (new project)](TODO)
-- [Callisto Setup (preexisting project)](TODO)
+- [Callisto Setup (new project)](Callisto-Setup-(new-project))
+- [Callisto Setup (preexisting project)](Callisto-Setup-(preexisting-project))
