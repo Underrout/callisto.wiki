@@ -26,4 +26,6 @@ This will list the configured profiles for this project (see [Using Profiles](Us
 
 If you are using profiles, you can also pass the profile to use during builds/saves to `build` and `save` with the `--profile` option, i.e. `callisto.exe build --quick --profile release` is the same as selecting the `release` profile in Callisto's menu and using `Quickbuild`.
 
+## Other Options
+
 The `--max-threads`, `--allow-user-input` and `---check-pending-save` options you may see in the help message, while technically usable, are mostly meant for `eloper.exe` to use when telling Callisto to perform an automatic export. Using them yourself is not recommended, but may work fine anyway.
