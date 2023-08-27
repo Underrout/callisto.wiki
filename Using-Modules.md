@@ -72,10 +72,16 @@ To make including and calling modules easier, Callisto offers macros for these t
 ```
 incsrc "callisto.asm"
 
-%include_module("code/my_module.asm")  ; our `output_path` was "code/my_module.asm", so that is also what we use here!
+%include_module("code/my_module.asm")  ; Our `output_path` was "code/my_module.asm",
+                                       ; so that is also what we use here!
 
-%call_module(my_module_main)  ; Note that in a patch we should probably put this in a freecode block and then jump to it
-                              ; %call_module is essentially `JSL my_module_main`, except it also sets the data bank register for you
+; ...
+
+main:
+    %call_module(my_module_main)  ; `%call_module(my_module_main)` is essentially  
+                                  ; `JSL my_module_main`, except it also sets the 
+                                  ; data bank register for you
+    RTL
 ```
 
 This same exact technique can also be used to include and access modules from other modules.
@@ -197,7 +203,11 @@ incsrc "callisto.asm"
 
 %include_module("my_code/death.asm")
 
-%call_module(death_check)
+; ... 
+
+main:
+    %call_module(death_check)
+    RTL
 ```
 
 # Binary Modules
@@ -213,12 +223,14 @@ to our `modules` list and then include it in a patch with:
 ```
 incsrc "callisto.asm"
 
-%include_module("ExGFX800.asm")  ; note the ".asm" here, output files are always ".asm" files since they contain labels
+%include_module("ExGFX800.asm")  ; note the ".asm" here, output files are 
+                                 ; always ".asm" files since they contain labels
 
 ; ...
 
 ; Accessing the module's data
-LDA.l ExGFX800,x  ; note the .l, you can alternatively set the data bank register yourself and use .w addressing
+LDA.l ExGFX800,x  ; Note the .l, you can alternatively set the 
+                  ; data bank register yourself and use .w addressing
 ```
 
 When binary modules are inserted, they only generate a single label, which will be identical to the file name of the corresponding output path. In our case, that's just `ExGFX800`.
