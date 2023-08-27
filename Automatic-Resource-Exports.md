@@ -15,6 +15,7 @@ enable_automatic_exports = true
 somewhere in your `project.toml` file under the `[settings]` header.
 
 After doing so, you should see the following indicator pop up under the main Callisto menu whenever you save a level, map16 or the overworld in Lunar Magic:
+
 ![indicator](https://github.com/Underrout/callisto/assets/8695490/7eac6688-c607-4dd6-9bf2-eb9367d942ac)
 
 Of course, this automatic export can fail. Your configuration could be invalid or something else could go wrong. In this case you will likely get a popup that will tell you where you can find an error log to check what went wrong.
