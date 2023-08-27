@@ -97,4 +97,5 @@ Good spots to continue (if you want to):
 - [Using Profiles](Using-Profiles)
 - [Hacking with Git](Hacking-with-Git)
 - [Tools In-Depth](Tools-In-Depth)
+- [Callisto CLI](Callisto-CLI)
 - [Customizing the Color Scheme](Customizing-the-Color-Scheme)
