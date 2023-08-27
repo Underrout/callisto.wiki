@@ -1,4 +1,4 @@
-As you might have noticed already, Callisto may show a message like `2 conflict(s) logged to path/to/your/project/conflicts.txt` at the end of a `Rebuild`. This is Callisto's conflict detection feature in action!
+As you might have noticed already, Callisto may show a message like `2 conflict(s) logged to C:/my_hack/conflicts.txt` at the end of a `Rebuild`. This is Callisto's conflict detection feature in action!
 
 What this feature allows you to do is see at a glance which locations in your ROM are getting written to multiple times by different tools or resources. Since any particular byte in your ROM can only hold a single value between 0-255, if multiple things try to write to the same byte, only the last one in the build order will actually have any effect! This can lead to unexpected problems, a certain patch might write to an address and understandably expect the bytes it wrote there to stay like that. If another patch then comes along later and overwrites the earlier patch's changes, the first patch might break! Issues like this are surprisingly common and have historically been very annoying to figure out and fix, since there are so many moving parts involved in hacking. This is what Callisto aims to fix.
 
@@ -90,7 +90,7 @@ patches = [
 ]
 ```
 
-After I `Rebuild`, Callisto now tells me `6 conflict(s) logged to path/to/your/project/conflicts.txt`, interesting!
+After I `Rebuild`, Callisto now tells me `6 conflict(s) logged to C:/my_hack/conflicts.txt`, interesting!
 
 Checking the `conflicts.txt` file, I can see four new conflicts which were not there before:
 
@@ -265,7 +265,7 @@ we can see that UberASMTool replaces PIXI's `JSR Levelnum` with `NOP #3`, this m
 
 As UberASMTool is actually aware of what PIXI is doing and restores the same behavior, this is **not** a true conflict. To get rid of this, an easy way is to just remove PIXI's lines from the `pixi/asm/main.asm` file, though this does mean if I ever remove UberASMTool from my project, I may have to add those lines back later!
 
-Either way, after I remove those lines from PIXI's file and rebuilding, I get `No conflicts logged to path/to/your/project/conflicts.txt`, great!
+Either way, after I remove those lines from PIXI's file and rebuild, I get `No conflicts logged to C:/my_hack/conflicts.txt`, great!
 
 While attempting to ensure that your project contains no conflicts might seem like a good idea, it is probably not sustainable given that there are plenty of intentional and non-problematic "conflicts" out there. I would generally recommend taking note when the number of conflicts in your project increases, but not necessarily to attempt to keep the number as low as possible at all times.
 
