@@ -68,6 +68,8 @@ to your `project.toml` file.
 
 Furthermore, `Edit` can also be configured to enable automatic resource exports from Lunar Magic, which makes manual usage of `Save` unnecessary in most cases. For details on this feature which is not completely stable yet, please check out [Automatic Resource Exports](Automatic-Resource-Exports).
 
+Note that Callisto can re-attach to Lunar Magic instances which were previously launched with `Edit`, even if you close and re-open Callisto, so there is no need to do anything special in this case.
+
 # `Reload configuration`
 
 This function just reloads Callisto's configuration. This shouldn't be too necessary to use usually, unless your configuration is broken and you're trying to fix it. Configurations are also automatically re-parsed before you use functions like `Rebuild`, `Quickbuild` or `Save` to ensure that the configuration is up to date.
