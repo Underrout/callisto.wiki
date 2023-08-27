@@ -47,7 +47,7 @@ If you remove this setting, Callisto will output the conflicts directly during t
 
 ```toml
 ignored_conflict_symbols = [
-	"InitialPatch",
+    "InitialPatch",
 
     "Overworld",
     "TitleScreen",
