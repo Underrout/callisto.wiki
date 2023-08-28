@@ -98,6 +98,7 @@ Good spots to continue (if you want to):
 - [Using Modules](Using-Modules)
 - [Using Profiles](Using-Profiles)
 - [Callisto-hybridized ASM](Callisto‐hybridized-ASM)
+- [Customizing the Configuration](Customizing-the-Configuration)
 - [Hacking with Git](Hacking-with-Git)
 - [Tools In-Depth](Tools-In-Depth)
 - [Callisto CLI](Callisto-CLI)
