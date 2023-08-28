@@ -1,0 +1,30 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "{{{subitems}}}\n"
+  },
+  "rules": {
+    "exclude": [
+      "Automatic-Resource-Exports.md",
+      "Callisto-CLI.md",
+      "Callisto‐hybridized-ASM.md",
+      "Customizing-the-Color-Scheme.md",
+      "Customizing-the-Configuration.md",
+      "Detecting-and-Resolving-Conflicts.md",
+      "Home.md",
+      "Launching-Emulators.md",
+      "Tools-In‐Depth.md",
+      "Using-Modules.md",
+      "Using-Profiles.md"
+    ],
+    "order": [
+      "Home.md"
+    ]
+  },
+  "separator": "_",
+  "linkTemplate": "./%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": false,
+  "menuOnly": true
+}
