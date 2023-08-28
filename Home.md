@@ -37,7 +37,7 @@ Out of all of these, you only really **have** to be familiar with Lunar Magic an
 - [AddMusicK](https://smwc.me/s/24994) (1.0.9 and above) - [Tutorial](https://smwc.me/1398329) (optional, custom music insertion tool)
 - [GPS](https://smwc.me/s/31515) - [Tutorial](https://smwc.me/1404234) (optional, custom block insertion tool)
 - [PIXI](https://smwc.me/s/26026) - [Tutorial](https://smwc.me/1444600) (optional, custom sprite insertion tool)
-- [UberASM Tool](https://smwc.me/s/28974) (2.0 and above) - No tutorial available at the moment (optional, custom per-level code insertion tool)
+- [UberASMTool](https://smwc.me/s/28974) (2.0 and above) - No tutorial available at the moment (optional, custom per-level code insertion tool)
 - [Asar](https://smwc.me/s/25953) - [Tutorial](https://smwc.me/1408014) (also covered in the video series linked above) (optional, generic code/data insertion tool)
 
 
@@ -47,3 +47,7 @@ Depending on whether you're setting up an entirely new project or a preexisting 
 
 - [Callisto Setup (new project)](Callisto-Setup-(new-project))
 - [Callisto Setup (preexisting project)](Callisto-Setup-(preexisting-project))
+
+# Where can I get help?
+
+I set up a sparsely populated [Discord server](https://discord.gg/SbRM8mUjdE) for support, feel free to stop by if you need help or have any questions!
