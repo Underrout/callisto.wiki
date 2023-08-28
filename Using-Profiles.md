@@ -64,7 +64,7 @@ That's pretty much it for high-level usage of profiles. You can already do a lot
 
 # Low-level Profiles
 
-If you've read the [Using-Modules](Using-Modules) chapter, you may already know a bit about the `callisto.asm` file that Callisto generates before each build at `my_hack/.callisto/callisto.asm`. This file contains some useful information and macros provided by Callisto. In patches and modules, it can be included with just `incsrc "callisto.asm"`, in other resources you unfortunately will have to give the entire path explicitly to include it.
+If you've read the [Using Modules](Using-Modules) chapter, you may already know a bit about the `callisto.asm` file that Callisto generates before each build at `my_hack/.callisto/callisto.asm`. This file contains some useful information and macros provided by Callisto. In patches and modules, it can be included with just `incsrc "callisto.asm"`, in other resources you unfortunately will have to give the entire path explicitly to include it.
 
 When profiles are in use, this file will contain the following lines in addition to its usual contents:
 
