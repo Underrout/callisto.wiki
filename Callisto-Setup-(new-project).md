@@ -38,10 +38,9 @@ and the following files:
 
 # Setting up Callisto
 
-To start, create a new folder for your hack to go in, I will call mine `my_hack` for simplicity.
+To start, create a new folder for your project to go in, for demonstration's sake we'll use `my_hack`.
 
-In my empty `my_hack` folder, I will create a new folder and call it `tools` and then another folder inside the `tools` folder called `callisto`.
-My folder structure now looks like this:
+In this newly created empty project folder, create another folder and call it `tools` and then another folder inside the `tools` folder called `callisto`. The folder structure now looks like this:
 
 ```
 my_hack/
@@ -49,14 +48,14 @@ my_hack/
     └── callisto/
 ```
 
-Now, I will actually put Callisto into my `callisto` folder. 
+Now, put Callisto into the `callisto` folder. 
 
 To do so:
 
-1. I copy the `callisto.exe`, `eloper.exe` and `asar.dll` files from the root of the ZIP archive to my `callisto` folder
-2. I copy all files from the `config/project` folder from the ZIP file to my `callisto` folder too
+1. copy the `callisto.exe`, `eloper.exe` and `asar.dll` files from the root of the downloaded ZIP archive into the `callisto` folder
+2. copy all files from the `config/project` folder from the ZIP file to the `callisto` folder too
 
-My hack folder's structure now looks like this:
+Project folder's structure now looks like this:
 
 ```
 my_hack/
@@ -73,7 +72,7 @@ Great! Now, Callisto *does* require some additional tools in order to run. We at
 - Lunar Magic 3.33 (or newer)
 - Floating IPS (FLIPS)
 
-I will just grab Lunar Magic 3.33 and FLIPS from SMWCentral and place them in my project folder like this:
+Grab Lunar Magic 3.33 and FLIPS from SMWCentral and place them into your project folder in their respective folders like this:
 
 ```
 my_hack/
@@ -89,7 +88,7 @@ my_hack/
         └── Lunar Magic.exe
 ```
 
-Nice, now let's create a folder to hold various resources for our hack, let's put it at `my_hack/resources`, like this:
+Nice, now let's create a folder to hold various resources for our hack. Create a new `resources` folder in your project's main folder, like this:
 
 ```
 my_hack/
@@ -137,7 +136,7 @@ You should see the following lines:
 clean_rom = "path/to/my/clean/rom.smc"
 ```
 
-This tells Callisto where it can find a clean Super Mario World ROM on your computer. This can be any path to a clean ROM, but for simplicity, I will move a clean ROM to my `%appdata%/callisto` folder, call it `clean.smc` and then change the two lines in `user.toml` to:
+This tells Callisto where it can find a clean, headered Super Mario World ROM on your computer. This can be any path to a clean ROM, but for simplicity, I will move a clean ROM to my `%appdata%/callisto` folder, call it `clean.smc` and then change the two lines in `user.toml` to:
 
 ```toml
 [settings]
@@ -146,7 +145,7 @@ clean_rom = "C:/Users/user/AppData/Roaming/callisto/clean.smc"
 
 Now we are actually ready for our first build! If you still have Callisto open, go ahead and switch back to its window, otherwise re-open it (by double-clicking `my_hack/tools/callisto/callisto.exe`.
 
-You should see a window with various options. You can navigate it either with your arrow keys or by pressing the button next to the option on your keyboard. To build, go ahead and press `r` on your keyboard or navigate to `Rebuild` with your arrow keys and press enter.
+You should see a window with various options. You can navigate it either with your arrow keys or by pressing the button next to the option on your keyboard. To build, go ahead and press `R` on your keyboard or navigate to `Rebuild` with your arrow keys and press enter.
 
 You should see the build process start and then get a message saying `Some resources which are configured to be inserted are not present, extract them from your clean ROM? Y/N`. This is because we don't yet have anything to insert into our ROM! Go ahead and press `y` then enter so that Callisto will extract all relevant resources from our vanilla ROM and give us a clean slate to work with.
 
