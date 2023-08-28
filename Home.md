@@ -2,7 +2,7 @@
 
 Super Mario World hacking has historically been quite a precarious activity with many projects dying at some point or another due to something breaking in an unexpected way. While keeping manual backups or using Lunar Magic's restore system can help, there are many shortcomings with both. Additionally, there are many complex tools and resources involved in projects and managing them manually is annoying and error-prone.
 
-The main aim behind Callisto is to address these problems by allowing you to rebuild your hack automatically from scratch in a reproducible way while also enabling compatibility with [git](https://git-scm.com/), which is a vastly superior alternative to both manual backups as well as Lunar Magic's restore system (see TODO for a comparison between git and other methods of version control).
+The main aim behind Callisto is to address these problems by allowing you to rebuild your hack automatically from scratch in a reproducible way while also enabling compatibility with [git](https://git-scm.com/), which is a vastly superior alternative to both manual backups as well as Lunar Magic's restore system.
 
 The main observations behind Callisto and combining it with git are
 1. Hacking should be **safe**
@@ -10,9 +10,9 @@ The main observations behind Callisto and combining it with git are
 
 By "safe" I mean that you should never have to worry about losing, corrupting or otherwise destroying your work, even if your entire house including your computer burned down. By "simple" I mean that there should be no need to worry about how any particular tool is applied to your ROM more than once.
 
-To accomplish this, Callisto lets you (quickly!) extract all relevant resources from inside your ROM (levels, map16, overworld, title screen, etc.) and later rebuild your ROM from these extracted resources, while also automatically applying all necessary tools and patches according to your particular needs. While some more experienced hackers may have used scripts or makefiles in the past, Callisto offers additional benefits that more generic alternatives usually lack.
+To accomplish this, Callisto lets you (quickly!) extract all relevant resources from inside your ROM (levels, map16, overworld, title screen, etc.) and later rebuild your ROM from these extracted resources, while also automatically applying all necessary tools and patches according to your particular needs. While some more experienced hackers may have used scripts or Makefiles in the past, Callisto offers additional benefits that more generic alternatives usually lack.
 
-Callisto is very similar to [Lunar Helper](https://github.com/Underrout/LunarHelper), which is an earlier tool that performed essentially the same steps. Compared to Lunar Helper, Callisto comes with several new features as well as improvements to old features, while also being more future-proof.
+Callisto is very similar to [Lunar Helper](https://github.com/Underrout/LunarHelper), which is an earlier tool that performed very similar steps. Compared to Lunar Helper, Callisto comes with several new features as well as improvements to old features, while also being more future-proof.
 
 
 # What does this Wiki contain?
@@ -34,10 +34,10 @@ Out of all of these, you only really **have** to be familiar with Lunar Magic an
 
 - [Lunar Magic](https://smwc.me/s/32211) - [Video series](https://www.youtube.com/watch?v=kbU33fXahH0&list=PLc_6IrpTVYqHvGZoUWreWkXFcdh26Xufd) (**required**)
 - [FLIPS](https://smwc.me/s/11474) - [Tutorial](https://smwc.me/1399053) (**somewhat required**)
-- [AddMusicK](https://smwc.me/s/24994) - [Tutorial](https://smwc.me/1398329) (optional, custom music insertion tool)
+- [AddMusicK](https://smwc.me/s/24994) (1.0.9 and above) - [Tutorial](https://smwc.me/1398329) (optional, custom music insertion tool)
 - [GPS](https://smwc.me/s/31515) - [Tutorial](https://smwc.me/1404234) (optional, custom block insertion tool)
 - [PIXI](https://smwc.me/s/26026) - [Tutorial](https://smwc.me/1444600) (optional, custom sprite insertion tool)
-- [UberASM Tool](https://smwc.me/s/28974) - No tutorial available at the moment (optional, custom per-level code insertion tool)
+- [UberASM Tool](https://smwc.me/s/28974) (2.0 and above) - No tutorial available at the moment (optional, custom per-level code insertion tool)
 - [Asar](https://smwc.me/s/25953) - [Tutorial](https://smwc.me/1408014) (also covered in the video series linked above) (optional, generic code/data insertion tool)
 
 
