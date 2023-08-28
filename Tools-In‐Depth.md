@@ -47,7 +47,7 @@ dependency_report_file = ".dependencies"
 
 You can probably already guess what most of this means, but let's go through it step by step.
 
-## The Tool's Header
+## Configuration Header
 
 ```toml
 [tools.generic.PIXI]
@@ -57,7 +57,7 @@ This line starts the configuration for `PIXI`. Note that the part at the end (`P
 
 You always must start a tool's configuration with a header.
 
-## The Tool's Directory
+## Directory
 
 ```toml
 directory = "tools/pixi"
@@ -73,7 +73,7 @@ executable = "pixi.exe"
 
 This is just the executable file of the tool. Note that this doesn't need to be an EXE necessarily, a BAT or anything else executable should also work just fine. Note again that this is relative to the `directory`, i.e. `tools/pixi` in this example. So the full path to `pixi.exe` in our project is `my_hack/tools/pixi/pixi.exe`.
 
-## The Tool's Options
+## Options Flags
 
 ```toml
 options = "-l ../../tools/pixi/list.txt"
@@ -91,7 +91,7 @@ If this is omitted, no options are passed.
 
 As you can see, this line is commented out. This is because PIXI expects to be passed the ROM it is inserting into as an argument on the command line. When this setting is omitted or set to `true`, the path to the temporary ROM will automatically be passed by Callisto as the final argument during the build process. If this is set to `false`, the ROM will not be passed, which can be useful for some tools/scripts that don't directly work on the ROM but only produce files for other tools to use in their own building process.
 
-## The Tool's Static Dependencies
+## Static Dependencies
 
 ```toml
 static_dependencies = [
