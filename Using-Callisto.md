@@ -97,7 +97,7 @@ Good spots to continue (if you want to):
 - [Detecting and Resolving Conflicts](Detecting-and-Resolving-Conflicts)
 - [Using Modules](Using-Modules)
 - [Using Profiles](Using-Profiles)
-- [Callisto-hybridized ASM](Callisto-hybridized-ASM)
+- [Callisto-hybridized ASM](Callisto‐hybridized-ASM)
 - [Hacking with Git](Hacking-with-Git)
 - [Tools In-Depth](Tools-In-Depth)
 - [Callisto CLI](Callisto-CLI)
