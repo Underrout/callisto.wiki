@@ -65,7 +65,7 @@ directory = "tools/pixi"
 
 This is pretty self-explanatory. This is just the directory the tool is in. It's relative to the project root, so if my project root is `my_hack`, this means my PIXI folder is at `my_hack/tools/pixi`. Note that any other paths inside this tool's configuration will be relative to this path, which makes configuration a little less verbose than if it were relative to the project root.
 
-## The Tool's Executable
+## Executable
 
 ```toml
 executable = "pixi.exe"
