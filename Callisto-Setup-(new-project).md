@@ -48,9 +48,7 @@ my_hack/
     └── callisto/
 ```
 
-Now, put Callisto into the `callisto` folder. 
-
-To do so:
+Now, put Callisto into the `callisto` folder. To do so:
 
 1. copy the `callisto.exe`, `eloper.exe` and `asar.dll` files from the root of the downloaded ZIP archive into the `callisto` folder
 2. copy all files from the `config/project` folder from the ZIP file to the `callisto` folder too
