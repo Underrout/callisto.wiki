@@ -16,13 +16,13 @@ You have already used `Rebuild`, what it does is:
 
 That's all `Rebuild` does! You might already have noticed that it is pretty slow, but it is the most consistent way to build your hack, ensuring reproducible results.
 
-# `Quickbuild`
+# `Update`
 
-`Quickbuild` is exactly what it sounds like, `Rebuild` for the impatient.
+`Update` is exactly what it sounds like, `Rebuild` for the impatient.
 
 If you're curious, this is what the customized asar version that comes with Callisto is actually necessary for.
 
-`Quickbuild` does the following:
+`Update` does the following:
 
 - check if the `output_rom` exists (otherwise fall back to `Rebuild`)
 - check that a build report is available for the output ROM (otherwise fall back to `Rebuild`)
@@ -33,16 +33,16 @@ If you're curious, this is what the customized asar version that comes with Call
 - report any errors
 - if there are none, rename the temporary ROM to the `output_rom` and write a build report
 
-`Quickbuild` is essentially the equivalent of how hacking is "usually" done, applying tools to an already hacked ROM whenever any changes are made that require re-insertion. The advantage of `Quickbuild` over the manual process (and batch scripts) is that it can automatically figure out which parts of the project require re-insertion and even whether the changes require a full rebuild, which can sometimes be the case (i.e. a patch no longer hijacks a part of the ROM it used to hijack, levels were removed from the levels folder, etc.).
+`Update` is essentially the equivalent of how hacking is "usually" done, applying tools to an already hacked ROM whenever any changes are made that require re-insertion. The advantage of `Update` over the manual process (and batch scripts) is that it can automatically figure out which parts of the project require re-insertion and even whether the changes require a full rebuild, which can sometimes be the case (i.e. a patch no longer hijacks a part of the ROM it used to hijack, levels were removed from the levels folder, etc.).
 
-Compared to `Rebuild`, `Quickbuild` is often faster by a ridiculous margin (for some projects as much as 1 second vs 40 seconds), but it *can* be less accurate than a rebuild and also notably **does not** offer conflict detection. I would thus recommend using `Quickbuild` when things are going "right" and `Rebuild` when things are going "wrong". The rationale being that if nothing is breaking with `Quickbuild`, it is unlikely that things would break with a `Rebuild`, but if things *are* breaking, there may be conflicts or other accumulated artifacts due to `Quickbuild` that a `Rebuild` can either report to you or get rid of.
+Compared to `Rebuild`, `Update` is often faster by a ridiculous margin (for some projects as much as 1 second vs 40 seconds), but it *can* be less accurate than a rebuild and also notably **does not** offer conflict detection. I would thus recommend using `Update` when things are going "right" and `Rebuild` when things are going "wrong". The rationale being that if nothing is breaking with `Update`, it is unlikely that things would break with a `Rebuild`, but if things *are* breaking, there may be conflicts or other accumulated artifacts due to `Update` that a `Rebuild` can either report to you or get rid of.
 
 If you are patient by nature, you may prefer to `Rebuild` every time, with one **important exception**:
 
-| :exclamation:  If you change the number of extra bytes a custom sprite takes **after you have already inserted it**, you **must** use `Quickbuild`|
+| :exclamation:  If you change the number of extra bytes a custom sprite takes **after you have already inserted it**, you **must** use `Update`|
 |-----------------------------------------|
 
-This is because after you make a change like this, PIXI has to fix the level data to match the new extra byte count and there is simply no good way to accomplish this during a rebuild, since the levels must be in the ROM for PIXI to do this, but the levels also **cannot** be inserted into a clean ROM before PIXI has ran on it and **also** cannot be inserted into a clean ROM on which PIXI has been run, since the extra byte counts will mismatch between what Lunar Magic expects and what's actually in the levels in both cases, which will result in it corrupting your level data before PIXI can fix it. Long story short: use `Quickbuild` if you change extra byte counts after you have already inserted the sprite. I do have a workaround for this in mind, but it is extremely gross and it will take a while for me to come to terms with it and implement (if I do so at all).
+This is because after you make a change like this, PIXI has to fix the level data to match the new extra byte count and there is simply no good way to accomplish this during a rebuild, since the levels must be in the ROM for PIXI to do this, but the levels also **cannot** be inserted into a clean ROM before PIXI has ran on it and **also** cannot be inserted into a clean ROM on which PIXI has been run, since the extra byte counts will mismatch between what Lunar Magic expects and what's actually in the levels in both cases, which will result in it corrupting your level data before PIXI can fix it. Long story short: use `Update` if you change extra byte counts after you have already inserted the sprite. I do have a workaround for this in mind, but it is extremely gross and it will take a while for me to come to terms with it and implement (if I do so at all).
 
 # `Package`
 
@@ -58,7 +58,7 @@ This option will export all resources from your `output_rom` to the relevant con
 
 This option will open your `output_rom` in Lunar Magic for you. If you press it multiple times without switching the ROM in Lunar Magic, it should keep bringing the same window you already had open to the front!
 
-Note that by default, Callisto will also automatically reload Lunar Magic windows opened with the `Edit` function for you whenever a `Quickbuild` or `Rebuild` succeeds, which is useful since the ROM will immediately reflect any modifications. If you would like to disable this feature, add
+Note that by default, Callisto will also automatically reload Lunar Magic windows opened with the `Edit` function for you whenever a `Update` or `Rebuild` succeeds, which is useful since the ROM will immediately reflect any modifications. If you would like to disable this feature, add
 
 ```toml
 settings.enable_automatic_reloads = false
@@ -72,7 +72,7 @@ Note that Callisto can re-attach to Lunar Magic instances which were previously 
 
 # `Reload configuration`
 
-This function just reloads Callisto's configuration. This shouldn't be too necessary to use usually, unless your configuration is broken and you're trying to fix it. Configurations are also automatically re-parsed before you use functions like `Rebuild`, `Quickbuild` or `Save` to ensure that the configuration is up to date.
+This function just reloads Callisto's configuration. This shouldn't be too necessary to use usually, unless your configuration is broken and you're trying to fix it. Configurations are also automatically re-parsed before you use functions like `Rebuild`, `Update` or `Save` to ensure that the configuration is up to date.
 
 # `Reload profiles`
 

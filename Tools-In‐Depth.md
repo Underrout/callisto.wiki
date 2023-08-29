@@ -11,7 +11,7 @@ Outside of Lunar Magic and FLIPS, Callisto makes no special assumptions about th
 
 The first rule ensures that Callisto can tell when your program runs into an error, which should obviously stop the build process.
 
-The second rule ensures that Callisto's `Quickbuild` can figure out when your tool needs to be re-applied. In particular, Callisto will check for each file your program listed as a dependency in its output file whether the file has changed since your tool was last applied to the ROM. If any files *have* changed, your tool will be re-applied, otherwise, `Quickbuild` will know that re-applying your tool is not necessary.
+The second rule ensures that Callisto's `Update` can figure out when your tool needs to be re-applied. In particular, Callisto will check for each file your program listed as a dependency in its output file whether the file has changed since your tool was last applied to the ROM. If any files *have* changed, your tool will be re-applied, otherwise, `Update` will know that re-applying your tool is not necessary.
 
 That's all your tool needs to do to work well with Callisto.
 
@@ -110,7 +110,7 @@ Each entry in this list is an object containing a `path` to a file or folder as 
 
 When the `path` is a file, we are saying "the tool in some way works with this file". When the `path` is a folder, we are saying "the tool in some way works with this folder and all files in it".
 
-During `Quickbuild`, if any file or folder (or any files in a folder) listed in the `static_dependencies` has been written to since the last time the `output_rom` was built, the `policy` of that entry will be triggered. If the policy is `reinsert`, the tool will just be re-inserted. If the policy is `rebuild`, the entire ROM will be rebuilt from scratch. Whether it makes more sense to use `reinsert` or `rebuild` for any particular folder or file depends on how severe of an effect you think a change to that file or folder will have on the build process overall. This is a judgment call on your part.
+During `Update`, if any file or folder (or any files in a folder) listed in the `static_dependencies` has been written to since the last time the `output_rom` was built, the `policy` of that entry will be triggered. If the policy is `reinsert`, the tool will just be re-inserted. If the policy is `rebuild`, the entire ROM will be rebuilt from scratch. Whether it makes more sense to use `reinsert` or `rebuild` for any particular folder or file depends on how severe of an effect you think a change to that file or folder will have on the build process overall. This is a judgment call on your part.
 
 Now, a brief word on the last two entries in this list:
 
@@ -124,9 +124,9 @@ static_dependencies = [
 
 As you may know, Callisto uses a customized asar version, which helps us automatically track dependencies on anything inserted by asar (more on this in the next section!). Unfortunately, that does mean that for anything else that tools depend on, we *don't* have automatic tracking. In PIXI's case, this affects `routines`, which are implicitly made available to sprites as well as `.cfg/.json` files, which are handled by PIXI internally.
 
-Whenever we can't easily and automatically track a set of dependencies, either by the tool playing nice and making itself compatible with Callisto by outputting its dependencies in a file or by tricking it into doing so via our customized asar version, we have to resort to static dependencies. Which is what I'm doing with these last two lines. Basically, any changes to the `my_hack/tools/pixi/routines` and `my_hack/tools/pixi/sprites` folders will trigger a reinsertion of PIXI during `Quickbuild`. This is not as precise as we would like, after all, we can just drop a `.cfg/.json` into the `sprites` folder without using it anywhere, which wouldn't make a reinsertion meaningful, but it is the best we have for now.
+Whenever we can't easily and automatically track a set of dependencies, either by the tool playing nice and making itself compatible with Callisto by outputting its dependencies in a file or by tricking it into doing so via our customized asar version, we have to resort to static dependencies. Which is what I'm doing with these last two lines. Basically, any changes to the `my_hack/tools/pixi/routines` and `my_hack/tools/pixi/sprites` folders will trigger a reinsertion of PIXI during `Update`. This is not as precise as we would like, after all, we can just drop a `.cfg/.json` into the `sprites` folder without using it anywhere, which wouldn't make a reinsertion meaningful, but it is the best we have for now.
 
-It is important to set up `static_dependencies` adequately, or important changes could slip by `Quickbuild` and cause inaccurate results!
+It is important to set up `static_dependencies` adequately, or important changes could slip by `Update` and cause inaccurate results!
 
 ## The Dependencies File
 

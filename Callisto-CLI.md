@@ -2,11 +2,17 @@ All main functions of Callisto are also available via command-line calls.
 
 You can use `callisto.exe --help` to see them, I will also show a short list of them here.
 
-## `callisto.exe build`
+## `callisto.exe rebuild`
 
-This is equivalent to `Rebuild`, if you also pass `-q` or `--quick` it will be equivalent to `Quickbuild` instead.
+This is equivalent to `Rebuild`.
 
-You can also pass `--no-export` to make Callisto not call `Save` prior to the build if there may be unsaved resources in your ROM, which it will do by default.
+You can pass `--no-export` to make Callisto not call `Save` prior to the build if there may be unsaved resources in your ROM, which it will do by default. Instead, it will error out if there may be unsaved resources, aborting the build.
+
+## `callisto.exe update`
+
+This is equivalent to `Update`.
+
+The `--no-export` flag can also be passed with this command and has the same effect as with `rebuild`.
 
 ## `callisto.exe save`
 
@@ -24,7 +30,7 @@ This is equivalent to `Package`.
 
 This will list the configured profiles for this project (see [Using Profiles](Using-Profiles) for details). Each profile name will appear on its own line.
 
-If you are using profiles, you can also pass the profile to use during builds/saves to `build` and `save` with the `--profile` option, i.e. `callisto.exe build --quick --profile release` is the same as selecting the `release` profile in Callisto's menu and using `Quickbuild`.
+If you are using profiles, you can also pass the profile to use during builds/saves to `rebuild`, `update` and `save` with the `--profile` option, i.e. `callisto.exe rebuild --profile release` is the same as selecting the `release` profile in Callisto's menu and using `Rebuild`.
 
 ## Other Options
 

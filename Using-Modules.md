@@ -55,7 +55,7 @@ What Callisto will do for each module is:
 - insert the module into the ROM
 - for each path in the module's `output_paths` list, emit one file at that output path containing the address of each label that was in the inserted module
 
-Unlike all other paths in Callisto, the `output_paths` are relative to the `.callisto/modules` folder, which is created by Callisto in your `project_root` before every `Rebuild` or `Quickbuild`. In the example from above with:
+Unlike all other paths in Callisto, the `output_paths` are relative to the `.callisto/modules` folder, which is created by Callisto in your `project_root` before every `Rebuild` or `Update`. In the example from above with:
 
 ```
 { input_path = "path/to/the/module.asm", output_paths = [ "some/output/path1.asm", "some/output/path2.asm" ] }
