@@ -34,10 +34,10 @@ Out of all of these, you only really **have** to be familiar with Lunar Magic an
 
 - [Lunar Magic](https://smwc.me/s/32211) - [Video series](https://www.youtube.com/watch?v=kbU33fXahH0&list=PLc_6IrpTVYqHvGZoUWreWkXFcdh26Xufd) (**required**)
 - [FLIPS](https://smwc.me/s/11474) - [Tutorial](https://smwc.me/1399053) (**somewhat required**)
-- [AddMusicK](https://smwc.me/s/24994) (1.0.9 and above) - [Tutorial](https://smwc.me/1398329) (optional, custom music insertion tool)
+- [AddMusicK](https://smwc.me/s/24994) - [Tutorial](https://smwc.me/1398329) (optional, custom music insertion tool)
 - [GPS](https://smwc.me/s/31515) - [Tutorial](https://smwc.me/1404234) (optional, custom block insertion tool)
 - [PIXI](https://smwc.me/s/26026) - [Tutorial](https://smwc.me/1444600) (optional, custom sprite insertion tool)
-- [UberASMTool](https://smwc.me/s/28974) (2.0 and above) - No tutorial available at the moment (optional, custom per-level code insertion tool)
+- [UberASMTool](https://smwc.me/s/28974) - No tutorial available at the moment (optional, custom per-level code insertion tool)
 - [Asar](https://smwc.me/s/25953) - [Tutorial](https://smwc.me/1408014) (also covered in the video series linked above) (optional, generic code/data insertion tool)
 
 
