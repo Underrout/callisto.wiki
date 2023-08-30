@@ -51,3 +51,8 @@ Depending on whether you're setting up an entirely new project or a preexisting 
 # Where can I get help?
 
 I set up a sparsely populated [Discord server](https://discord.gg/SbRM8mUjdE) for support, feel free to stop by if you need help or have any questions!
+
+
+***
+
+For used libraries and their licenses check [Miscellaneous Licenses](Miscellaneous-Licenses).
