@@ -88,19 +88,4 @@ This just closes Callisto. If you close it, you may have to open it again later 
 
 # Other Uses
 
-That's pretty much it for simple usage of Callisto. If you're satisfied, you can just stop here. You know enough to work with Callisto effectively, but there are many more things it has to offer too.
-
-Good spots to continue (if you want to):
-
-- [Launching Emulators](Launching-Emulators)
-- [Automatic Resource Exports](Automatic-Resource-Exports)
-- [Detecting and Resolving Conflicts](Detecting-and-Resolving-Conflicts)
-- [Using Modules](Using-Modules)
-- [Using Profiles](Using-Profiles)
-- [Callisto-hybridized ASM](Callisto‐hybridized-ASM)
-- [Customizing the Configuration](Customizing-the-Configuration)
-- ~~[Hacking with Git](Hacking-with-Git)~~ (TODO)
-- [Tools In-Depth](https://github.com/Underrout/callisto/wiki/Tools-In%E2%80%90Depth)
-- [Callisto CLI](Callisto-CLI)
-- [Customizing the Color Scheme](Customizing-the-Color-Scheme)
-- ~~[Full Configuration Specification](Full-Configuration-Specification)~~ (TODO)
+That's pretty much it for simple usage of Callisto. If you're satisfied, you can just stop here. You know enough to work with Callisto effectively, but there are many more things it has to offer too. If you're comfortable, feel free to have a look at the [Advanced Topics](Advanced-Topics).
