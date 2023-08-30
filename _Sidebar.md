@@ -1,6 +1,10 @@
 ### Home 
  * [Home](./Home)
 
+### Frequently Asked Questions
+
+  * [Frequently Asked Questions](Frequently-Asked-Questions)
+
 ### Basic Setup & Usage
   * [Callisto Setup (new project)](./Callisto-Setup-(new-project))
   * [Callisto Setup (preexisting project)](./Callisto-Setup-(preexisting-project))
