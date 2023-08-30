@@ -91,6 +91,9 @@ If this is omitted, no options are passed.
 
 As you can see, this line is commented out. This is because PIXI expects to be passed the ROM it is inserting into as an argument on the command line. When this setting is omitted or set to `true`, the path to the temporary ROM will automatically be passed by Callisto as the final argument during the build process. If this is set to `false`, the ROM will not be passed, which can be useful for some tools/scripts that don't directly work on the ROM but only produce files for other tools to use in their own building process.
 
+| :exclamation:  If a tool has `pass_rom = false` set, it **should never** edit the temporary ROM during the build|
+|-----------------------------------------|
+
 ## Static Dependencies
 
 ```toml
