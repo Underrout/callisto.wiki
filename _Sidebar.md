@@ -3,7 +3,7 @@
 
 ### Frequently Asked Questions
 
-  * [Frequently Asked Questions](Frequently-Asked-Questions)
+  * [FAQ](Frequently-Asked-Questions)
 
 ### Basic Setup & Usage
   * [Callisto Setup (new project)](./Callisto-Setup-(new-project))
