@@ -204,7 +204,7 @@ While you're here, you can also change the `temporary_folder` and `bps_package` 
 
 This file (`my_hack/callisto/tools.toml`) contains the configuration for all standardized tools Callisto *may* need to work with. Note that Callisto makes no special assumptions about PIXI, GPS, AddMusicK and UberASMTool, all specifics about these tools are purely stored in this file. This also means that Callisto is compatible with any *other* tools as long as they follow some simple requirements.
 
-In the interest of simplicity, we will only fix up small parts of this file to make it work with your preexisting project's structure, but you can see [Tools In-Depth](Tools-In-Dept) for more details, if you want to, though it shouldn't generally be necessary unless you want to integrate a non-standard tool or use very new versions of tools that Callisto does not yet have updated configuration files for.
+In the interest of simplicity, we will only fix up small parts of this file to make it work with your preexisting project's structure, but you can see [Tools In-Depth](Tools-In-Depth) for more details, if you want to, though it shouldn't generally be necessary unless you want to integrate a non-standard tool or use very new versions of tools that Callisto does not yet have updated configuration files for.
 
 ### Lunar Magic and FLIPS in `tools.toml`
 
