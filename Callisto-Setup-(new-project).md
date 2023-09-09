@@ -445,12 +445,10 @@ patches = [
 ]
 ```
 
-Finally, I would need to uncomment the `# Patches` line in Callisto's build order file (`my_hack/tools/callisto/build_order.toml`). The `Patches` symbol is special and stands for all patches in the `patches` list from `patches.toml`, so any patch we add to that list will automatically be inserted at the point in time where the `Patches` symbol appears in the build order. (If you don't want all your patches to be inserted at the same point in the build order, you can check out [Patches in Build Order](Patches-in-Build-Order) for more details).
+Finally, I would need to uncomment the `# Patches` line in Callisto's build order file (`my_hack/tools/callisto/build_order.toml`). The `Patches` symbol is special and stands for all patches in the `patches` list from `patches.toml`, so any patch we add to that list will automatically be inserted at the point in time where the `Patches` symbol appears in the build order. If you want a patch to be inserted at a different point, you can just write the path of the name directly into the `build_order` list. Note that it will then **not** be inserted when the `Patches` symbol appears in the build order, only when it itself appears in the list. The patch also has to still be listed in the `patches` list, even if you put its path directly in the `build_order`.
 
 And that's it, if we build our hack with `Rebuild (R)` in Callisto, it will insert the patch for us, just like we specified!
 
 # Moving on
 
 That pretty much covers all the basic setup of Callisto! You can now move on to [Using Callisto](Using-Callisto).
-
-

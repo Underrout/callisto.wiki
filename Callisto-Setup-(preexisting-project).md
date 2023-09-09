@@ -366,7 +366,9 @@ build_order = [
 ]
 ```
 
-This list specifies the order in which Callisto will insert resources into your ROM during the build process. As you can see, a bunch of lines are commented out, because by default the build order is adequate for a vanilla hack. Feel free to uncomment any lines that you are using in addition to the vanilla ones, i.e. if you're using GPS, remove the `#` in front of `# "GPS"` in the list and so on.
+This list specifies the order in which Callisto will insert resources into your ROM during the build process. As you can see, a bunch of lines are commented out, because by default the build order is adequate for a vanilla hack. Feel free to uncomment any lines that you are using in addition to the vanilla ones, i.e. if you're using GPS, remove the `#` in front of `# "GPS"` in the list, if you're using patches uncomment `Patches`, and so on.
+
+Note that if you want a patch to be inserted at a different point, you can just write the path of the name directly into the `build_order` list. Note that it will then **not** be inserted when the `Patches` symbol appears in the build order, only when it itself appears in the list. The patch also has to still be listed in the `patches` list, even if you put its path directly in the `build_order`.
 
 That should be it, once you're satisfied, feel free to move on!
 
