@@ -50,7 +50,7 @@ As with the main configuration, you can split your configuration up into files h
 
 That's more or less it for high-level profile usage. Callisto will show you a nice little menu to the right of its main menu when profiles are in use so you can easily switch between them:
 
-![callisto_UqPJHqHzM0](https://github.com/Underrout/callisto/assets/8695490/e114c04b-48db-474a-80cb-9923bdc47c30)
+![Image of profile list in Callisto's menu](images/profile_list.png)
 
 (Fair warning, the navigation in the profiles menu is a little broken and I'm unsure of how to fix it, so if it's hard to select the right profile, I know, it's hard for me too.)
 

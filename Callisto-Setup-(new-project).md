@@ -4,6 +4,7 @@ Setting up Callisto can be a fairly complex process. It is often far more conven
 These baseroms make setup far easier and allow you to jump right into designing within minutes.
 
 Some baseroms that come with Callisto:
+
 - [my own project template](https://github.com/Underrout/smw-project-template)
 
 Even if you end up using a baserom, you may still find it useful to refer to this wiki for non-setup-related information about Callisto, such as [Using Callisto](Using-Callisto) or the section of this setup page about [adding patches](Callisto-Setup-(new-project)#adding-patches), but you can safely skip most of this setup page!

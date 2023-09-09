@@ -52,6 +52,7 @@ this is equivalent to writing
 Now, what does `output_paths` actually mean?
 
 What Callisto will do for each module is:
+
 - insert the module into the ROM
 - for each path in the module's `output_paths` list, emit one file at that output path containing the address of each label that was in the inserted module
 
@@ -192,6 +193,7 @@ check:
 This very simple code just checks if the player's coin count (`$0DBF|!addr`) is at exactly decimal 10 (`#10`). If not, we just return, otherwise, we call the death subroutine (`JSL $00F606`).
 
 Important parts:
+
 - Note the `freecode` at the top, if you forget it, Callisto will yell at you!
 - You can also use `freedata` instead of `freecode` if you don't need RAM mirrors, as well as `prot` and other freespace commands you may need
 - Modules must return with `RTL` (or ensure they return "as if" they had used an `RTL`)

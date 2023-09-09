@@ -5,6 +5,7 @@ Super Mario World hacking has historically been quite a precarious activity with
 The main aim behind Callisto is to address these problems by allowing you to rebuild your hack automatically from scratch in a reproducible way while also enabling compatibility with [git](https://git-scm.com/), which is a vastly superior alternative to both manual backups as well as Lunar Magic's restore system.
 
 The main observations behind Callisto and combining it with git are
+
 1. Hacking should be **safe**
 2. Hacking should be **simple**
 
@@ -18,6 +19,7 @@ Callisto is very similar to [Lunar Helper](https://github.com/Underrout/LunarHel
 # What does this Wiki contain?
 
 This wiki contains
+
 - setup instructions for Callisto
 - general usage instructions for Callisto
 - additional details for advanced Callisto features

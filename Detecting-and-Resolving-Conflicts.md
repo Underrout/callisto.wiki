@@ -3,6 +3,7 @@ As you might have noticed already, Callisto may show a message like `2 conflict(
 What this feature allows you to do is see at a glance which locations in your ROM are getting written to multiple times by different tools or resources. Since any particular byte in your ROM can only hold a single value between 0-255, if multiple things try to write to the same byte, only the last one in the build order will actually have any effect! This can lead to unexpected problems, a certain patch might write to an address and understandably expect the bytes it wrote there to stay like that. If another patch then comes along later and overwrites the earlier patch's changes, the first patch might break! Issues like this are surprisingly common and have historically been very annoying to figure out and fix, since there are so many moving parts involved in hacking. This is what Callisto aims to fix.
 
 With conflict detection enabled, Callisto will do the following during `Rebuild`:
+
 - after every step of the `build_order`, create a snapshot of the temporary ROM
 - note any addresses that were changed by the current build step
 - at the end of the build process, note any addresses that were written to by multiple build steps
@@ -174,6 +175,7 @@ Out of the six conflicts Callisto logged during our last `Rebuild`, the most not
 In this case, if we run into actual problems in our hack after we have applied the two patches, we might consult `conflicts.txt`, see that the patches have a conflict and then try to comment out one or both of the patches in the `patches` list, to see if the issue still occurs. If it does not, we have located an actual conflict, otherwise, we may need to look elsewhere for the problem.
 
 After you have confirmed that there is an actual conflict, further steps may be:
+
 - reporting the conflict to the author(s) of the conflicting resource(s)
 - working around the issue by using alternative resources
 - attempting to fix the incompatibility yourself (if you know ASM)

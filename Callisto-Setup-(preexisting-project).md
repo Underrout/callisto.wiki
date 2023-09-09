@@ -1,6 +1,7 @@
 # Potential Dealbreakers
 
 Here are some potential dealbreakers that could mean that your project just absolutely cannot be migrated to Callisto:
+
 - Callisto **requires** Lunar Magic 3.33 or newer.
 - Callisto **does not work correctly** with UberASMTool versions below 2.0
 - Callisto **is hard to set up** with AddMusicK versions below 1.0.9
