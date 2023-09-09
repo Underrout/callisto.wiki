@@ -8,7 +8,7 @@ This is a list of advanced topics when it comes to Callisto. These are not neces
 - [Callisto-hybridized ASM](Callisto‐hybridized-ASM)
 - [Customizing the Configuration](Customizing-the-Configuration)
 - ~~[Hacking with Git](Hacking-with-Git)~~ (TODO)
-- [Tools In Depth](Tools-In-Depth)
+- [Tools In-Depth](https://github.com/Underrout/callisto/wiki/Tools-In%E2%80%90Depth)
 - [Callisto CLI](Callisto-CLI)
 - [Customizing the Color Scheme](Customizing-the-Color-Scheme)
 - ~~[Full Configuration Specification](Full-Configuration-Specification)~~ (TODO)
