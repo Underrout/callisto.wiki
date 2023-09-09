@@ -91,38 +91,28 @@ patches = [
 ]
 ```
 
-After I `Rebuild`, Callisto now tells me `6 conflict(s) logged to C:/my_hack/conflicts.txt`, interesting!
+After I `Rebuild`, Callisto now tells me `4 conflict(s) logged to C:/my_hack/conflicts.txt`, interesting!
 
-Checking the `conflicts.txt` file, I can see four new conflicts which were not there before:
+Checking the `conflicts.txt` file, I can see two new and one changed conflict:
 
 ```
-Conflict - 0x1 byte at SNES: $808E1C (unheadered), PC: 0x00101C (headered):
+Conflict - 0x5 bytes at SNES: $008E1A (unheadered), PC: 0x00101A (headered):
 	Original bytes:
-		14 
-	Initial Patch:
-		74 
+		AD 93 14 05 9D 
 	Patch (resources\patches\nuke_statusbar.asm):
-		00 
+		00 00 00 00 00 
 	UberASM:
-		F1 
+		5C 4F F5 90 EA 
 
-Conflict - 0x2 bytes at SNES: $808E1D (unheadered), PC: 0x00101D (headered):
-	Original bytes:
-		05 9D 
-	Patch (resources\patches\nuke_statusbar.asm):
-		00 00 
-	UberASM:
-		10 EA 
-
-Conflict - 0x3 bytes at SNES: $80A5D5 (unheadered), PC: 0x0027D5 (headered):
+Conflict - 0x3 bytes at SNES: $00A5D5 (unheadered), PC: 0x0027D5 (headered):
 	Original bytes:
 		20 1A 8E 
 	Patch (resources\patches\nuke_statusbar.asm):
 		80 01 EA 
 	Patch (resources\patches\marioexgfx.asm):
-		22 16 E0 
+		22 D0 81 
 
-Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
+Conflict - 0x3 bytes at SNES: $05D8B9 (unheadered), PC: 0x02DAB9 (headered):
 	Original bytes:
 		A5 0E 0A 
 	Patch (resources\patches\marioexgfx.asm):
@@ -130,7 +120,7 @@ Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
 	PIXI:
 		20 46 DC 
 	UberASM:
-		EA EA EA
+		EA EA EA 
 ```
 
 (Depending on your setup, you may see different conflicts.)
@@ -138,7 +128,7 @@ Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
 Let's look at just the last of these conflicts to get a feel for the format:
 
 ```
-Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
+Conflict - 0x3 bytes at SNES: $05D8B9 (unheadered), PC: 0x02DAB9 (headered):
 	Original bytes:
 		A5 0E 0A 
 	Patch (resources\patches\marioexgfx.asm):
@@ -152,9 +142,9 @@ Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
 Let's start with the first line:
 
 ```
-Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
+Conflict - 0x3 bytes at SNES: $05D8B9 (unheadered), PC: 0x02DAB9 (headered):
 ```
-This tells us that there are 3 bytes which were written to multiple times. These bytes are loated at the unheadered SNES address $85D8B9 (note that these addresses can be written multiple ways due to [LoROM addressing](https://en.wikibooks.org/wiki/Super_NES_Programming/SNES_memory_map#LoROM)). Callisto also shows the headered PC address which may be helpful for finding the bytes in some hex editors.
+This tells us that there are 3 bytes which were written to multiple times. These bytes are loated at the unheadered SNES address $05D8B9 (note that these addresses can be written multiple ways due to [LoROM addressing](https://en.wikibooks.org/wiki/Super_NES_Programming/SNES_memory_map#LoROM)). Callisto also shows the headered PC address which may be helpful for finding the bytes in some hex editors.
 
 Next comes the list of writes:
 ```
@@ -170,7 +160,7 @@ Next comes the list of writes:
 
 These are ordered top to bottom with the first write at the top and the last write at the bottom. The three bytes under `Original bytes` show the bytes that were at that location in the vanilla SMW ROM, every subsequent entry shows the three bytes that the corresponding resource wrote to the same location. 
 
-Out of the six conflicts Callisto logged during our last `Rebuild`, the most notable of them is the third one between `nuke_statusbar.asm` and `marioexgfx.asm`. This is an actual real incompatibility between the two patches we just found! The other conflicts between the patches and `UberASM` and `PIXI` might also be interesting to look at if it turns out our hack is having issues after we applied the patches. It is important to note that just because Callisto logs something as a conflict, doesn't necessarily mean that it is an actual problem. Patches and tools **can** write to the same location and either intentionally or accidentally not cause any problems. Conflicts logged by Callisto only serve as a helpful starting point for further investigation, since Callisto cannot possibly know if the authors of two different resources are aware of each other's modifications and have accounted for them!
+Out of the four conflicts Callisto logged during our last `Rebuild`, the most notable of them is the third one between `nuke_statusbar.asm` and `marioexgfx.asm`. This is an actual real incompatibility between the two patches we just found! The other conflicts between the patches and `UberASM` and `PIXI` might also be interesting to look at if it turns out our hack is having issues after we applied the patches. It is important to note that just because Callisto logs something as a conflict, doesn't necessarily mean that it is an actual problem. Patches and tools **can** write to the same location and either intentionally or accidentally not cause any problems. Conflicts logged by Callisto only serve as a helpful starting point for further investigation, since Callisto cannot possibly know if the authors of two different resources are aware of each other's modifications and have accounted for them!
 
 In this case, if we run into actual problems in our hack after we have applied the two patches, we might consult `conflicts.txt`, see that the patches have a conflict and then try to comment out one or both of the patches in the `patches` list, to see if the issue still occurs. If it does not, we have located an actual conflict, otherwise, we may need to look elsewhere for the problem.
 
@@ -189,15 +179,15 @@ That's pretty much all there is to conflict detection. As we saw, while Callisto
 As we saw at the start, I originally had two conflicts before applying the two patches. Here they are:
 
 ```
-Conflict - 0x1 byte at SNES: $808179 (unheadered), PC: 0x000379 (headered):
+Conflict - 0x3 bytes at SNES: $008179 (unheadered), PC: 0x000379 (headered):
 	Original bytes:
-		AD 
+		AD FB 1D 
 	AddMusicK:
-		EA 
+		EA EA EA 
 	UberASM:
-		10 
+		AD FB 1D 
 
-Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
+Conflict - 0x3 bytes at SNES: $05D8B9 (unheadered), PC: 0x02DAB9 (headered):
 	Original bytes:
 		A5 0E 0A 
 	PIXI:
@@ -211,7 +201,7 @@ As we can see, these are tool <-> tool conflicts, one between AddMusicK and Uber
 This just leaves me with:
 
 ```
-Conflict - 0x3 bytes at SNES: $85D8B9 (unheadered), PC: 0x02DAB9 (headered):
+Conflict - 0x3 bytes at SNES: $05D8B9 (unheadered), PC: 0x02DAB9 (headered):
 	Original bytes:
 		A5 0E 0A 
 	PIXI:
@@ -270,4 +260,3 @@ As UberASMTool is actually aware of what PIXI is doing and restores the same beh
 Either way, after I remove those lines from PIXI's file and rebuild, I get `No conflicts logged to C:/my_hack/conflicts.txt`, great!
 
 While attempting to ensure that your project contains no conflicts might seem like a good idea, it is probably not sustainable given that there are plenty of intentional and non-problematic "conflicts" out there. I would generally recommend taking note when the number of conflicts in your project increases, but not necessarily to attempt to keep the number as low as possible at all times.
-
