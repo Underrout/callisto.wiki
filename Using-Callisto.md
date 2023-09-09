@@ -39,8 +39,17 @@ Compared to `Rebuild`, `Update` is often faster by a ridiculous margin (for some
 
 If you are patient by nature, you may prefer to `Rebuild` every time, with one **important exception**:
 
-| :exclamation:  If you change the number of extra bytes a custom sprite takes **after you have already inserted it**, you **must** use `Update`|
-|-----------------------------------------|
+<style>
+.warning_box {
+ border-width: 2px;
+ border-style: solid;
+ border-color: #FF4772;
+ background-color: #FF688E;
+ border-radius: 5px;
+ padding: 8px;
+}
+</style>
+<p class="warning_box">If you change the number of extra bytes a custom sprite takes <b>after you have already inserted it</b>, you <b>must</b> use <code>Update</code> rather than <code>Rebuild</code>!</p>
 
 This is because after you make a change like this, PIXI has to fix the level data to match the new extra byte count and there is simply no good way to accomplish this during a rebuild, since the levels must be in the ROM for PIXI to do this, but the levels also **cannot** be inserted into a clean ROM before PIXI has ran on it and **also** cannot be inserted into a clean ROM on which PIXI has been run, since the extra byte counts will mismatch between what Lunar Magic expects and what's actually in the levels in both cases, which will result in it corrupting your level data before PIXI can fix it. Long story short: use `Update` if you change extra byte counts after you have already inserted the sprite. I do have a workaround for this in mind, but it is extremely gross and it will take a while for me to come to terms with it and implement (if I do so at all).
 

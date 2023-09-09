@@ -251,7 +251,7 @@ If you're just making a vanilla hack, this should already be enough information 
 
 # Adding Tools
 
-So far, we have only used Callisto with two other tools, FLIPS and Lunar Magic. But Callisto is also compatible with all standard tools (PIXI, GPS, UberASMTool, AddMusicK) as well as *any* other tools that conform to some simple requirements (see [Tools In-Depth](Tools-In-Depth) for details).
+So far, we have only used Callisto with two other tools, FLIPS and Lunar Magic. But Callisto is also compatible with all standard tools (PIXI, GPS, UberASMTool, AddMusicK) as well as *any* other tools that conform to some simple requirements (see [Tools In Depth](Tools-In-Depth) for details).
 
 In the interest of simplicity, I will only show you how to add PIXI, GPS, UberASMTool and AddMusicK to your project here and leave out any low-level details. 
 
@@ -277,7 +277,7 @@ You may notice that for AddMusicK and UberASMTool only version 1.0.9 and version
 
 ## A Note on Folder Paths
 
-It should be noted that all the setup instructions below assume that you are also using the same folder structure and folder names as I am. Changing the folder names would entail making small edits in `tools.toml`, which you can otherwise avoid. I would recommend simply sticking with these folder names and this folder structure until you are more comfortable with Callisto and have perhaps read [Tools In-Depth](Tools-In-Depth).
+It should be noted that all the setup instructions below assume that you are also using the same folder structure and folder names as I am. Changing the folder names would entail making small edits in `tools.toml`, which you can otherwise avoid. I would recommend simply sticking with these folder names and this folder structure until you are more comfortable with Callisto and have perhaps read [Tools In Depth](Tools-In-Depth).
 
 ## Adding PIXI
 
@@ -402,7 +402,7 @@ Finally, just uncomment `# AddMusicK` in `my_hack/tools/callisto/build_order.tom
 
 ## Setting up Tools: Finishing up
 
-That's pretty much it for setting up the standardized tools! If you want to (and/or need to), you can read more about how this all works and how the `tools.toml` file plays into this in the [Tools In-Depth](Tools-In-Depth) section, but this should generally not be necessary and is also much more complex, so I would recommend only reading it once you're comfortable.
+That's pretty much it for setting up the standardized tools! If you want to (and/or need to), you can read more about how this all works and how the `tools.toml` file plays into this in the [Tools In Depth](Tools-In-Depth) section, but this should generally not be necessary and is also much more complex, so I would recommend only reading it once you're comfortable.
 
 Adding blocks, sprites, etc. to the tool's insertion lists works exactly the same as it would if you weren't using Callisto, the only difference is that you will no longer run the tools by hand, since Callisto handles this for you!
 
