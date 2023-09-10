@@ -34,7 +34,7 @@ endif
 ; ...
 
 !CALLISTO_PROFILE ?= ""
-if not(stringsequal(!CALLISTO_PROFILE, !debug_profile_name))
+if not(stringsequal("!CALLISTO_PROFILE", "!debug_profile_name"))
     ; non-debug/non-callisto-user code here
 else
     print "Inserting patch in Callisto debug mode to make debugging easier!"

@@ -77,7 +77,7 @@ where `"debug"` is the name of the currently selected profile at the time of the
 
 ```
 !CALLISTO_PROFILE ?= ""
-if not(stringsequal(!CALLISTO_PROFILE "debug"))
+if not(stringsequal("!CALLISTO_PROFILE", "debug"))
     ; code here will be inserted in all cases except if 
     ; the selected profile is called "debug"
 endif
