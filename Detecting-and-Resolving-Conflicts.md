@@ -144,7 +144,7 @@ Let's start with the first line:
 ```
 Conflict - 0x3 bytes at SNES: $05D8B9 (unheadered), PC: 0x02DAB9 (headered):
 ```
-This tells us that there are 3 bytes which were written to multiple times. These bytes are loated at the unheadered SNES address $05D8B9 (note that these addresses can be written multiple ways due to [LoROM addressing](https://en.wikibooks.org/wiki/Super_NES_Programming/SNES_memory_map#LoROM)). Callisto also shows the headered PC address which may be helpful for finding the bytes in some hex editors.
+This tells us that there are 3 bytes which were written to multiple times. These bytes are located at the unheadered SNES address $05D8B9 (note that these addresses can be written multiple ways due to [LoROM addressing](https://en.wikibooks.org/wiki/Super_NES_Programming/SNES_memory_map#LoROM)). Callisto also shows the headered PC address which may be helpful for finding the bytes in some hex editors.
 
 Next comes the list of writes:
 ```
