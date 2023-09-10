@@ -33,7 +33,7 @@ endif
 
 ; ...
 
-!CALLISTO_PROFILE = ""
+!CALLISTO_PROFILE ?= ""
 if not(stringsequal(!CALLISTO_PROFILE, !debug_profile_name))
     ; non-debug/non-callisto-user code here
 else
