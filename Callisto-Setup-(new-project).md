@@ -270,10 +270,10 @@ Here is a brief list of which tools use which version of asar for your convenien
 | PIXI < v1.40    | 32-Bit            |
 | PIXI >= v1.40   | 64-Bit            |
 | GPS <= V1.4.4   | 32-Bit            |
-| AddMusicK 1.0.9 | 32-Bit            |
+| AddMusicK 1.0.9 & 1.0.10 | 32-Bit            |
 | UberASMTool 2.0 | 32-Bit            |
 
-You may notice that for AddMusicK and UberASMTool only version 1.0.9 and version 2.0 are listed respectively. This is because Callisto is *not* compatible with versions of those tools lower than the ones listed. At time of writing, neither of the tools have been standardized with these version numbers yet, but appear to work fine in testing, so use them at your own risk.
+You may notice that for AddMusicK and UberASMTool only versions above and including 1.0.9 and version 2.0 are listed respectively. This is because Callisto is *not* compatible with versions of those tools lower than the ones listed.
 
 ## A Note on Folder Paths
 
@@ -380,7 +380,7 @@ Finally, I will uncomment the `# UberASM` line in `my_hack/tools/callisto/build_
 
 ## Adding AddMusicK
 
-As stated earlier, to add AddMusicK, we should ideally use the 1.0.9 version, which is (at time of writing) in the process of being moderated on SMWCentral. I will download the AddMusicK 1.0.9 ZIP archive from SMWCentral and place its contents into a new `my_hack/tools/addmusick` folder:
+As stated earlier, to add AddMusicK, we should ideally use the 1.0.9 (or newer) version. I will download the AddMusicK 1.0.9 ZIP archive from SMWCentral and place its contents into a new `my_hack/tools/addmusick` folder:
 
 ```
 my_hack/
