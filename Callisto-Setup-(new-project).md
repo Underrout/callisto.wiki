@@ -347,8 +347,7 @@ Now, I will simply uncomment the line that says `# GPS` in `my_hack/tools/callis
 
 ## Adding UberASMTool
 
-To add UberASMTool, we will actually have to ensure we're using UberASMTool 2.0 (newer versions may also work, older versions will **definitely** not, though they may look like they do at first glance). For the time being, you can use [the version in my fork](https://github.com/Underrout/UberASMTool/releases/latest) which is just a compiled version of [Fernap's fork](https://github.com/Fernap/UberASMTool) of the [main UberASMTool repository](https://github.com/VitorVilela7/UberASMTool) (confusing, I know). If the latter two repositories end up containing a newer release that is also labeled 2.0 or higher, using that version instead of the one in my fork is probably also fine.
-
+To add UberASMTool, we will actually have to ensure we're using UberASMTool 2.0 (newer versions may also work, older versions will **definitely** not, though they may look like they do at first glance). UberASMTool 2.0 is waiting for moderation on SMWCentral at time of writing, so you can presumably get it from there from now on.
 With that out of the way, I'll just create a new folder for UberASMTool in my project at `my_hack/tools/uberasm_tool` and move the contents of the UberASMTool 2.0 ZIP I downloaded earlier into it:
 
 ```
