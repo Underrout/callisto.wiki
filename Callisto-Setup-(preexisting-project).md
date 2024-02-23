@@ -128,9 +128,9 @@ my_hack/
 
 ## Migrating to UberASMTool 2.0
 
-(You can skip this part if you're not using UberASMTool.)
+(You can skip this part if you're not using UberASMTool or already using UberASMTool 2.0 or newer.)
 
-If your project is currently using a version of UberASMTool before 2.0, you will need to migrate to 2.0 (or newer) before being able to use Callisto. For the time being, you can use [the version in my fork](https://github.com/Underrout/UberASMTool/releases/latest) which is just a compiled version of [Fernap's fork](https://github.com/Fernap/UberASMTool) of the [main UberASMTool repository](https://github.com/VitorVilela7/UberASMTool) (confusing, I know). If the latter two repositories end up containing a newer release that is also labeled 2.0 or higher, using that version instead of the one in my fork is probably also fine.
+If your project is currently using a version of UberASMTool before 2.0, you will need to migrate to 2.0 (or newer) before being able to use Callisto. UberASMTool 2.0 is waiting for moderation on SMWCentral at time of writing, so you can presumably get it from there from now on.
 
 Any recommendations given elsewhere for how to migrate to 2.0 also apply to this case. I will assume that you have successfully migrated your project to UberASMTool 2.0 from now on without further reference.
 
