@@ -2,6 +2,12 @@ This page gives a brief overview of some common questions about setting up and u
 
 ***
 
+> Is Callisto compatible with asar 1.9?
+
+Yes, but by default Callisto still ships with an asar 1.81 DLL next to it. To use 1.9, just grab `asar/v1.9/64-Bit/asar.dll` and place it next to `callisto.exe`. Note that asar 1.9 is still new and may not yet work well in all circumstances, which is why 1.81 will stay the default for Callisto until 1.9 is more stable.
+
+***
+
 > Callisto says `[error] toml::parse_basic_string: the next token is not a valid string` when parsing configuration, what's wrong?
 
 Likely what happened is that you used backslashes (`\`) in a file path instead of forward slashes (`/`). Just replace your backslashes with forward slashes and see if that helps. If you want to use backslashes anyway, you will either need to escape them by doubling them, i.e. use `\\` instead of `\`, or surround your paths with single quotes (`'`) instead of double quotes (`"`) to make them raw strings. (This is a normal part of the [TOML specification](https://toml.io/en/v1.0.0#string).) 
