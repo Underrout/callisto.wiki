@@ -257,15 +257,15 @@ In the interest of simplicity, I will only show you how to add PIXI, GPS, UberAS
 
 ## A Note on Asar
 
-As noted earlier, tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses [a customized version of asar 1.81](https://github.com/Underrout/asar/tree/v1.81-callisto) which you can [download here](https://github.com/Underrout/asar/releases/tag/c-v1.81).
+As noted earlier, tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses a customized version of asar, which you can find in the `asar` folder that comes with Callisto. Various versions of asar with 32-Bit and 64-Bit versions are included. When I refer to `asar/vX.XX`, I mean some arbitrary folder with a version number `X.XX` in the `asar` folder, so this could mean `asar/v1.81` or `asar/v1.9`, for example. Which asar version you use is somewhat up to you and which versions the tools you're using support/ship with. If a newer version doesn't work, you can try an older version and see if it does the job or just use the one that comes with the tool if you're unsure.
 
-For *any* tool which uses asar, you will need to replace the `asar.dll` or `asar.exe` that comes with that tool with a customized version.
+For *any* tool which uses asar, you will need to replace the `asar.dll` that comes with that tool with a customized version.
 
-You will notice that the customized asar's ZIP archive contains both 32-Bit and 64-Bit versions of asar, this is because different tools may require either the 32-Bit or 64-Bit version and you will have to replace the tool's asar with the correct version for it to still function.
+You will notice that the `asar/vX.XX` folders contain both 32-Bit and 64-Bit versions of asar, this is because different tools may require either the 32-Bit or 64-Bit version and you will have to replace the tool's asar with the correct version for it to still function.
 
 Here is a brief list of which tools use which version of asar for your convenience:
 
-| Tool Version    | Asar 1.81 Bitness |
+| Tool Version    | Asar Bitness |
 |-----------------|-------------------|
 | PIXI < v1.40    | 32-Bit            |
 | PIXI >= v1.40   | 64-Bit            |
@@ -299,7 +299,7 @@ my_hack/
 └── resources/
 ```
 
-As mentioned earlier, we will have to replace the `asar.dll` that comes with PIXI with the customized version. For PIXI 1.40, which I'm using, I will need the 64-Bit version of asar. I'll grab the `asar/64-Bit/asar.dll` file from Callisto's ZIP archive and copy it into my `my_hack/tools/pixi` folder, overwriting the `asar.dll` that came with PIXI.
+As mentioned earlier, we will have to replace the `asar.dll` that comes with PIXI with the customized version. For PIXI 1.40, which I'm using, I will need the 64-Bit version of asar. I'll grab the `asar/vX.XX/64-Bit/asar.dll` file from Callisto's ZIP archive and copy it into my `my_hack/tools/pixi` folder, overwriting the `asar.dll` that came with PIXI.
 
 Since PIXI doesn't come with a list file by default, I will add an empty one in the `my_hack/tools/pixi` folder and call it `list.txt`:
 
@@ -341,7 +341,7 @@ my_hack/
 └── resources/
 ```
 
-Again, I will need to replace the `asar.dll` that comes with GPS with the one that comes with Callisto. Since GPS V1.4.4 uses the 32-Bit version, I will grab `asar/32-Bit/asar.dll` from Callisto's ZIP archive and copy it to my `my_hack/tools/gps` folder, overwriting the `asar.dll` that was already there.
+Again, I will need to replace the `asar.dll` that comes with GPS with the one that comes with Callisto. Since GPS V1.4.4 uses the 32-Bit version, I will grab `asar/vX.XX/32-Bit/asar.dll` from Callisto's ZIP archive and copy it to my `my_hack/tools/gps` folder, overwriting the `asar.dll` that was already there.
 
 Now, I will simply uncomment the line that says `# GPS` in `my_hack/tools/callisto/build_order.toml` and Callisto will insert GPS during the build process, just like we wanted!
 
@@ -365,7 +365,7 @@ my_hack/
 └── resources/
 ```
 
-Since UberASMTool also uses an `asar.dll` file, we will again need to replace it. UberASMTool 2.0 stil uses 32-Bit, so I will copy the `asar/32-Bit/asar.dll` from Callisto's ZIP archive to the `my_hack/tools/uberasm_tool` folder and overwrite the `asar.dll` file that's already in there.
+Since UberASMTool also uses an `asar.dll` file, we will again need to replace it. UberASMTool 2.0 stil uses 32-Bit, so I will copy the `asar/vX.XX/32-Bit/asar.dll` from Callisto's ZIP archive to the `my_hack/tools/uberasm_tool` folder and overwrite the `asar.dll` file that's already in there.
 
 Since Callisto will automatically pass UberASMTool the ROM's filename, I will also remove 
 
@@ -396,7 +396,7 @@ my_hack/
 └── resources/
 ```
 
-AddMusicK has historically used an EXE version of asar, but appears to now also support a DLL, so you can grab either the `asar.dll` or `asar.exe` file from the Callisto ZIP archive's `asar/32-Bit` folder and copy it to the `my_hack/tools/addmusick` folder.
+AddMusicK has historically used an EXE version of asar, but appears to now also support a DLL, so you can grab the `asar.dll` file from `asar/vX.XX/32-Bit` and copy it to the `my_hack/tools/addmusick` folder.
 
 Finally, just uncomment `# AddMusicK` in `my_hack/tools/callisto/build_order.toml` and Callisto will insert AddMusicK for you during the build process!
 
