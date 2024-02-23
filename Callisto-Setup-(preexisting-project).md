@@ -6,7 +6,7 @@ Here are some potential dealbreakers that could mean that your project just abso
 - Callisto **does not work correctly** with UberASMTool versions below 2.0
 - Callisto **is hard to set up** with AddMusicK versions below 1.0.9
 
-If you are not sure if UberASMTool 2.0 is a dealbreaker for you, [here is a list of known incompatibilities](https://github.com/Underrout/UberASMTool/blob/master/assets/incompatibilities.txt). Note also that neither UberASMTool 2.0 nor AddMusicK 1.0.9 are not yet standardized and *may* be buggy.
+If you are not sure if UberASMTool 2.0 is a dealbreaker for you, [here is a list of known incompatibilities](https://github.com/Underrout/UberASMTool/blob/master/assets/incompatibilities.txt). Note that UberASMTool 2.0 is not yet standardized and *may* be buggy.
 
 # Getting Callisto
 
@@ -134,31 +134,25 @@ If your project is currently using a version of UberASMTool before 2.0, you will
 
 Any recommendations given elsewhere for how to migrate to 2.0 also apply to this case. I will assume that you have successfully migrated your project to UberASMTool 2.0 from now on without further reference.
 
-## Migrating to AddMusicK 1.0.9
-
-(You can skip this part if you're not using AddMusicK.)
-
-AddMusicK 1.0.9 is (at time of writing) in the process of being moderated on SMWCentral. Migrating to it should be straightforward (presumably) and I will leave that task in your capable hands and assume you have succeeded from now on without further reference.
-
 ## Switching out Tool's Asar Files
 
-Tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses a customized version of asar 1.81 which comes included in the `asar` folder of Callisto's ZIP archive. (It is also separately available [here](https://github.com/Underrout/asar/releases/tag/c-v1.81))
+Tools must conform to some basic requirements to work (well) with Callisto. To ensure that the standard tools come as close to these requirements as possible, Callisto uses a customized version of asar, which you can find in the `asar` folder that comes with Callisto. Various versions of asar with 32-Bit and 64-Bit versions are included. When I refer to `asar/vX.XX`, I mean some arbitrary folder with a version number `X.XX` in the `asar` folder, so this could mean `asar/v1.81` or `asar/v1.9`, for example. Which asar version you use is somewhat up to you and which versions the tools you're using support/ship with. If a newer version doesn't work, you can try an older version and see if it does the job or just use the one that comes with the tool if you're unsure.
 
-For *any* tool which uses asar, you will need to replace the `asar.dll` or `asar.exe` that comes with that tool with a customized version.
+For *any* tool which uses asar, you will need to replace the `asar.dll` that comes with that tool with a customized version.
 
-You will notice that the `asar` folder in Callisto's ZIP archive contains both 32-Bit and 64-Bit versions of asar, this is because different tools may require either the 32-Bit or 64-Bit version and you will have to replace the tool's asar with the correct version for it to still function.
+You will notice that the `asar/vX.XX` folders contain both 32-Bit and 64-Bit versions of asar, this is because different tools may require either the 32-Bit or 64-Bit version and you will have to replace the tool's asar with the correct version for it to still function.
 
 Here is a brief list of which tools use which version of asar for your convenience:
 
-| Tool Version    | Asar 1.81 Bitness |
+| Tool Version    | Asar Bitness |
 |-----------------|-------------------|
 | PIXI < v1.40    | 32-Bit            |
 | PIXI >= v1.40   | 64-Bit            |
 | GPS <= V1.4.4   | 32-Bit            |
-| AddMusicK 1.0.9 | 32-Bit            |
+| AddMusicK 1.0.9 & 1.0.10 | 32-Bit            |
 | UberASMTool 2.0 | 32-Bit            |
 
-You should now go through each of your tool folders inside your project and ensure that you replace any `asar.dll` or `asar.exe` files you find with the corresponding version from the `asar/32-Bit`/`asar/64-Bit` folders in Callisto's ZIP archive.
+You should now go through each of your tool folders inside your project and ensure that you replace any `asar.dll` or `asar.exe` files you find with the corresponding version from the `asar/vX.XX/32-Bit`/`asar/vX.XX/64-Bit` folders in Callisto's ZIP archive.
 
 After you've done this, your tools should be compatible with Callisto.
 
@@ -394,7 +388,7 @@ If it does, great! You can move on to [Using Callisto](Using-Callisto).
 
 If it does not, there are many reasons for why this could be happening:
 
-- Your hack has turned out to be incompatible with UberASMTool 2.0, AddMusicK 1.0.9 or Lunar Magic 3.33
+- Your hack has turned out to be incompatible with UberASMTool >= 2.0, AddMusicK >= 1.0.9 or Lunar Magic >= 3.33
 
 In this case, there is not much to do but try to figure out, *why* your hack is incompatible and attempting to fix it.
 
