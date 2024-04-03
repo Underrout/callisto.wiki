@@ -6,7 +6,7 @@ Here are some potential dealbreakers that could mean that your project just abso
 - Callisto **does not work correctly** with UberASMTool versions below 2.0
 - Callisto **is hard to set up** with AddMusicK versions below 1.0.9
 
-If you are not sure if UberASMTool 2.0 is a dealbreaker for you, [here is a list of known incompatibilities](https://github.com/Underrout/UberASMTool/blob/master/assets/incompatibilities.txt). Note that UberASMTool 2.0 is not yet standardized and *may* be buggy.
+If you are not sure if UberASMTool 2.0 is a dealbreaker for you, [here is a list of known incompatibilities](https://github.com/Fernap/UberASMTool/blob/master/assets/incompatibilities.txt).
 
 # Getting Callisto
 
