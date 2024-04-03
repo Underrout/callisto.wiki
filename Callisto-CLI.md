@@ -34,4 +34,4 @@ If you are using profiles, you can also pass the profile to use during builds/sa
 
 ## Other Options
 
-The `--max-threads`, `--allow-user-input` and `---check-pending-save` options you may see in the help message, while technically usable, are mostly meant for `eloper.exe` to use when telling Callisto to perform an automatic export. Using them yourself is not recommended, but may work fine anyway.
+The `--max-threads`, `--allow-user-input` and `--check-pending-save` options you may see in the help message, while technically usable, are mostly meant for `eloper.exe` to use when telling Callisto to perform an automatic export. Using them yourself is not recommended, but may work fine anyway.
