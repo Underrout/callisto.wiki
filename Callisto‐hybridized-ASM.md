@@ -46,4 +46,22 @@ That way, if the Callisto user switches to their debug profile, your patch will 
 
 Unfortunately, there is not yet an easy mechanism to offer hybrid functionality like this for resources other than patches and modules, since other resources aren't inserted by Callisto and there is no simple way to pass defines like `!CALLISTO_ASSEMBLING` as well as additional include paths to other tools as far as I'm aware, though this might change in the future!
 
+***
+
+Note that both patches and modules are also passed the `!CALLISTO_INSERTION_TYPE` define. This define will be equal to `"Patch"` if the file is being inserted as a patch and `"Module"` if the file is being inserted as a module. This might seem strange, after all we know if we're writing a module or a patch! But this actually allows us to do things such as issue a warning or error if our file is inserted as the wrong type of resource or even creating files that can be inserted either as a patch *or* as a module or even *both*.
+
+To check if your file is being inserted as a patch or module, you can use the following:
+
+```
+if stringsequal("!CALLISTO_INSERTION_TYPE", "Module")
+    ; being inserted as a module!
+else
+    ; being inserted as a patch!
+endif
+```
+
+Note that you should ensure that the file is actually being inserted by Callisto before doing this check by checking if `!CALLISTO_ASSEMBLING` is defined. Otherwise, you will probably cause an error for people who are inserting the file through means other than Callisto!
+
+***
+
 Hopefully this gives you some fun ideas, there are probably a lot more possibilities I haven't considered yet. If you come up with any cool use-cases, please do let me know and I might add them here!
