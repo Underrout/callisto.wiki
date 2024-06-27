@@ -39,3 +39,21 @@ use_text_map16_format = true
 and you're good to go.
 
 If you decide you want to use the format later on, you may need to manually convert your binary map16 file to the text format once by using [the original tool](https://github.com/Underrout/human-readable-map16-cli/releases/tag/v0.2.0), but you shouldn't need it afterwards.
+
+***
+
+> Does Callisto let me include files relative to the project root?
+
+Yes, Callisto offers a convenient way to include both source and binary files relative to the root of your project, which can sometimes be easier to read and more robust than lengthy relative paths from within some deeply nested folder structure.
+
+For this purpose, `callisto.asm` contains two macros: `incsrc_file(file_path)` and `incbin_file(file_path)`, which behave exactly like `incsrc` and `incbin` respectively, but relative to the root folder of your project.
+
+These macros can be used as follows:
+```
+if defined("CALLISTO_ASSEMBLING")  ; checking if Callisto is available, if you're sure it is you can skip this check
+    incsrc "callisto.asm"
+
+    %incsrc_file("resources/shared/macro_library.asm")  ; incsrc'ing a macro library relative to the project root
+    %incbin_file("resources/shared/graphics/statusbar.bin")  ; incbin'ing some raw binary file relative to the project root
+endif
+```
