@@ -53,7 +53,10 @@ These macros can be used as follows:
 if defined("CALLISTO_ASSEMBLING")  ; checking if Callisto is available, if you're sure it is you can skip this check
     incsrc "callisto.asm"
 
-    %incsrc_file("resources/shared/macro_library.asm")  ; incsrc'ing a macro library relative to the project root
-    %incbin_file("resources/shared/graphics/statusbar.bin")  ; incbin'ing some raw binary file relative to the project root
+    ; incsrc'ing a macro library relative to the project root
+    %incsrc_file("resources/shared/macro_library.asm")
+
+    ; incbin'ing some raw binary file relative to the project root
+    %incbin_file("resources/shared/graphics/statusbar.bin")
 endif
 ```
