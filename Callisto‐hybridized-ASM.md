@@ -2,13 +2,13 @@
 
 Callisto offers some interesting functionality for writing hybridized resources which can behave in different ways, depending on whether they're being inserted with Callisto or not.
 
-When Callisto is inserting a patch or a module, it will implicitly pass `!CALLISTO_ASSEMBLING = 1` to the resource. This lets you determine whether Callisto is available for use or not.
+When any ASM resource, including sprites, blocks, etc., is inserted using Callisto, it will implicitly be passed `!CALLISTO_ASSEMBLING = 1`. This lets you determine whether Callisto is available for use or not.
 
-As you might have already heard previously, Callisto will create a `callisto.asm` file at `.callisto/callisto.asm` in the root of your project prior to every build. 
+As you might have already heard previously, Callisto will create a `callisto.asm` file at `.callisto/callisto.asm` in the root of your project prior to every build.
 
 This file contains various information about Callisto, as well as the current profile that's in use if there are any (see [Using Profiles](Using-Profiles)).
 
-In addition, this file also contains a few macros for including/calling modules, as well as a `require_callisto_version(major, minor, patch)` macro, which can be used to error out if the used Callisto version is lower than the one required. I.e. if we use `%require_callisto_version(0, 2, 0)` and the user is using Callisto version 0.1.0, we will throw an error.
+In addition, this file also contains a few macros for including/calling modules or files, as well as a `require_callisto_version(major, minor, patch)` macro, which can be used to error out if the used Callisto version is lower than the one required. I.e. if we use `%require_callisto_version(0, 2, 0)` and the user is using Callisto version 0.1.0, we will throw an error.
 
 To safely include this file in resources if it is available, you can use:
 
@@ -17,6 +17,8 @@ if defined("CALLISTO_ASSEMBLING")
     incsrc "callisto.asm"
 endif
 ```
+
+Note that you do not need to specify the full relative or absolute path to the `callisto.asm` file, no matter where the resource is located. Simply `incsrc "callisto.asm"` should suffice anywhere!
 
 Let's say you are working on a patch that adds some functionality to a hack that can then be called from other resources. This is essentially what a module is! But not everyone is using Callisto, so we might still want to distribute it as a patch, but also offer it as a module to people who *are* using Callisto.
 
