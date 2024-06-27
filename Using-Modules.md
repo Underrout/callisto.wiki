@@ -87,15 +87,7 @@ main:
 
 This same exact technique can also be used to include and access modules from other modules.
 
-Sadly, for blocks, sprites, etc. which Callisto does **not** insert itself, you will have to jump through some hoops to include the `callisto.asm` file. 
-
-For example, if your block is at `my_hack/tools/gps/blocks/my_block.asm`, you will need to include the `callisto.asm` file like this:
-
-```
-incsrc "../../../.callisto/callisto.asm"
-```
-
-So you will need to specify the path relative to the current file that is being inserted. The rest of the process (using `%include_module` and `%call_module`) remains the same, however.
+Note that simply `incsrc "callisto.asm"` will suffice in *any* resource, whether it is inserted by Callisto directly (like patches and modules) or not (like sprites, blocks, UberASM, etc.). You do not need to specify a full relative path from your resource to the `callisto.asm` file.
 
 # Writing Modules
 
@@ -242,7 +234,3 @@ When binary modules are inserted, they only generate a single label, which will 
 # Moving on
 
 That's pretty much all there is to know about modules! As we saw, they are an extremely versatile part of Callisto and offer several advantages over existing mechanisms for "general" code or data insertion. I hope you will find them useful!
-
-
-
-
