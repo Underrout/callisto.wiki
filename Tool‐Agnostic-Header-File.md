@@ -1,4 +1,4 @@
-(It is recommended that you read [Callisto-Hybridized ASM](Callisto-Hybridized-ASM) before this chapter.)
+(It is recommended that you read [Callisto-Hybridized ASM](Callisto‐hybridized-ASM) before this chapter.)
 
 It's often convenient to have easy access to various shared Asar macros, defines and functions from multiple places in your project. Some tools, specifically UberASMTool and PIXI, have acknowledged this need and provided ways to more easily include header files or macro libraries in all resources they insert. 
 
