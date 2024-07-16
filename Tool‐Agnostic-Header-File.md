@@ -1,3 +1,5 @@
+(It is recommended that you read [Callisto-Hybridized ASM](Callisto-Hybridized-ASM) before this chapter.)
+
 It's often convenient to have easy access to various shared Asar macros, defines and functions from multiple places in your project. Some tools, specifically UberASMTool and PIXI, have acknowledged this need and provided ways to more easily include header files or macro libraries in all resources they insert. 
 
 Callisto now provides a unified and simple way to do this from any resource inserted by any tool as well as patches and modules. In particular, you can define a `callisto_header` file path under the `[resources]` section of the TOML configuration. If this configuration variable exists, the file specified will be `incsrc`'d whenever you use `incsrc "callisto.asm"` anywhere. The file specified can then contain anything you like, though you should probably stick to things that don't need freespace or can leak freespace, namely macros, defines and functions. If you need to insert actual shared SNES code or data, see [Using Modules](Using-Modules) instead.
