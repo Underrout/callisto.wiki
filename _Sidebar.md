@@ -17,6 +17,7 @@
   * [Using Modules](Using-Modules)
   * [Using Profiles](Using-Profiles)
   * [Callisto-hybridized ASM](Callisto‐hybridized-ASM)
+  * [Tool‐Agnostic-Header-File](Tool‐Agnostic-Header-File)
   * [Customizing the Configuration](Customizing-the-Configuration)
   * ~~[Hacking with Git](Hacking-with-Git)~~ (TODO)
   * [Tools In-Depth](Tools-In‐Depth)
