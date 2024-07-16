@@ -16,7 +16,7 @@
   * [Detecting and Resolving Conflicts](Detecting-and-Resolving-Conflicts)
   * [Using Modules](Using-Modules)
   * [Using Profiles](Using-Profiles)
-  * [Callisto-Hybridized ASM](Callisto‐hybridized-ASM)
+  * [Callisto-Hybridized ASM](Callisto‐Hybridized-ASM)
   * [Tool‐Agnostic Header File](Tool‐Agnostic-Header-File)
   * [Customizing the Configuration](Customizing-the-Configuration)
   * ~~[Hacking with Git](Hacking-with-Git)~~ (TODO)
